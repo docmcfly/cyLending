@@ -11,7 +11,7 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class FrontendUser extends AbstractEntity
@@ -29,9 +29,6 @@ class FrontendUser extends AbstractEntity
     protected ?string $lastName = '';
 
     protected ?string $email = '';
-
-    protected ?bool $disable = null;
-
     /**
      * Constructs a new Front-End User
      */
@@ -87,11 +84,9 @@ class FrontendUser extends AbstractEntity
     {
         return $this->email;
     }
-    public function isDisabled(): ?bool
-    {
-        return $this->disable;
-    }
-     public function setUsergroup(ObjectStorage $usergroup): void
+
+
+    public function setUsergroup(ObjectStorage $usergroup): void
     {
         $this->usergroup = $usergroup;
     }

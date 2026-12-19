@@ -1,71 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <div class="mt-4">
     <f:asset.script identifier="calendar.js" priority="true"
-        src="EXT:cy_lending/Resources/Public/JavaScript/calendar.js" />
-    <div class="mt-4" id='calendar' class="calendar"></div>
-
-
-    <f:format.raw>
-
-        <script>
-
-            let language = "{language}";
-            let translation = {
-                daysOfWeek: [<f:translate key='lending.overview.calendar.label.weekDays' />],
-                daysOfWeekShort: [<f:translate key='lending.overview.calendar.label.weekDaysShort' />],
-                btnNextButton: "<f:translate key='lending.overview.calendar.label.nextMount'/>",
-                btnPreviousMonth: "<f:translate key='lending.overview.calendar.label.previousMonth' />",
-                btnToday: "<f:translate key='lending.overview.calendar.label.today' />",
-                appointmentsOfTheDay: "<f:translate key='lending.overview.calendar.label.appointmentsOfTheDay' />" ,
-                monthNames: [<f:translate key='lending.overview.calendar.label.monthNames' />],
-            }
-            let currentMonthEvents = {currentMonthEvents}
-            let ajaxConnect = '{f:uri.action(controller:"AjaxConnect",absolute:1, action:"getEvents",  arguments="{ceUid:ceUid}")}'
-            let _withAppointmentSymbol = '{withAppointmentSymbol}'
-            let _withAppointmentColor = '{withAppointmentColor}'
-            let _displayAppointmentCounter = <f:if condition="{displayAppointmentCounter}"><f:then>true</f:then><f:else>false</f:else></f:if>
-            let _maxPastMonth =  {calendarMaxPastMonth}
-            let _maxFutureMonth =  {calendarMaxFutureMonth}
-
-
-        </script>
-    </f:format.raw>
-
-    <script defer="defer">
-        //   <f:format.cdata>
-        let selector = '#calendar'
-
-        new Calendar(selector, language, {
-            withAppointmentSymbol: _withAppointmentSymbol,
-            withAppointmentColor: _withAppointmentColor,
-            displayAppointmentCounter: _displayAppointmentCounter,
-            maxPastMonth: _maxPastMonth,
-            maxFutureMonth: _maxFutureMonth,
-            dayBoxHeight:'9.2em',
-            updateMonthButtonHook : function (calendar, offset) {
-
-                let _month = Calendar.calculateOtherMonth(selector, offset);
-                $.ajax({
-                    url: ajaxConnect,
-                    method: "POST",
-                    data: { year: _month.getFullYear(), month: _month.getMonth() + 1 },
-                }
-                )
-                    .fail(function (error) {
-                        console.log(error.responseText)
-                    })
-                    .done(function (response) {
-                        //  console.log(result)
-                        calendar.importEvents(response)// alert(result)
-                        calendar.renderEvents()
-                    })
-            },
-            texts: {
-                [language]: translation
-            },
-
-        })
-            .importEvents(currentMonthEvents)
-            .renderCalendar();
-        //    </f:format.cdata>
-    </script>
+        src="EXT:cy_lending/Resources/Public/JavaScript/Dist/calendar.js" />
+    <f:asset.script identifier="lending_calendar.js" defer="defer"
+        src="EXT:cy_lending/Resources/Public/JavaScript/Src/lendingCalendar.js" />
+    <div class="mt-4 calendar js-lendingCalendar" id="calendar"
+        data-language="{language}"
+        data-events="{currentMonthEvents}"
+        data-events-uri="{f:uri.action(controller:'AjaxConnect', absolute:1, action:'getEvents', arguments:{ceUid:ceUid})}"
+        data-max-past-month="{calendarMaxPastMonth}"
+        data-max-future-month="{calendarMaxFutureMonth}"
+        data-appointment-symbol="{withAppointmentSymbol}"
+        data-appointment-color="{withAppointmentColor}"
+        data-appointment-counter="{f:if(condition: displayAppointmentCounter, then: '1', else: '0')}"
+        data-days-of-week="{f:translate(key:'lending.overview.calendar.label.weekDays') -> f:format.htmlspecialchars()}"
+        data-days-of-week-short="{f:translate(key:'lending.overview.calendar.label.weekDaysShort') -> f:format.htmlspecialchars()}"
+        data-month-names="{f:translate(key:'lending.overview.calendar.label.monthNames') -> f:format.htmlspecialchars()}"
+        data-next-month="{f:translate(key:'lending.overview.calendar.label.nextMount') -> f:format.htmlspecialchars()}"
+        data-previous-month="{f:translate(key:'lending.overview.calendar.label.previousMonth') -> f:format.htmlspecialchars()}"
+        data-today="{f:translate(key:'lending.overview.calendar.label.today') -> f:format.htmlspecialchars()}"
+        data-appointments-of-the-day="{f:translate(key:'lending.overview.calendar.label.appointmentsOfTheDay') -> f:format.htmlspecialchars()}">calendar...</div>
 </div>
+</html>

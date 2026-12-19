@@ -9,7 +9,7 @@ namespace Cylancer\CyLending\Domain\Model;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -31,6 +31,7 @@ class LendingObject extends AbstractEntity
 	protected ?FrontendUserGroup $observerGroup = null;
 	protected ?FrontendUserGroup $highPriorityGroup = null;
 	protected int $quantity = 1;
+	protected bool $allowOverbooking = false;
 	public function getTitle(): ?string
 	{
 		return $this->title;
@@ -94,6 +95,25 @@ class LendingObject extends AbstractEntity
 	{
 		$this->quantity = $quantity;
 		return $this;
+	}
+
+	public function getAllowOverbooking(): bool
+	{
+		return $this->allowOverbooking;
+	}
+
+	public function setAllowOverbooking(bool $allowOverbooking): self
+	{
+		$this->allowOverbooking = $allowOverbooking;
+		return $this;
+	}
+
+	/**
+	 * A single piece can be overbooked after a confirmed warning, if the editor has allowed it.
+	 */
+	public function isOverbookable(): bool
+	{
+		return $this->quantity == 1 && $this->allowOverbooking;
 	}
 
 	public function getHighPriorityGroup(): ?FrontendUserGroup

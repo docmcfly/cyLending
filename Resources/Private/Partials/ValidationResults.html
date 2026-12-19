@@ -17,20 +17,6 @@
 
 <div id="validationResults-{prefix}">
 	<f:form.hidden name="confirmedWarnings[]" value="" />
-	<script type="text/javascript" defer="defer">
-		$(document).ready(function () {
-			let form = $('#' + $.escapeSelector('validationResults-{prefix}')).first().parents("form").first()
-			console.log(form.find(".error").length)
-			form.find(".error").each(function (e) {
-				$(this).removeClass("error")
-			})
-			form.find(".warning").each(function (e) {
-				$(this).removeClass("warning")
-			})
-		})
-	</script>
-	
-	
 	<f:if condition="{context}">
 		<f:then>
 			<f:variable name="validationResults">{object.contextValidationresults.{context}}</f:variable>
@@ -53,7 +39,7 @@
 			</f:format.raw>
 		</div>
 		<f:for each="{validationResults.warnings}" key="warningKey" as="warning" iteration="iter">
-			<div class="alert alert-warning" data-warningkey="{prefix}.{warningKey}">
+			<div class="alert alert-warning" data-warningkey="{prefix}.{warningKey}" data-field="{warning.id}">
 				<f:form.checkbox name="tx_cylending_lending[confirmedWarnings]" value="{warning.id}" multiple="1"
 					id="{prefix}.{warningKey}" class="form-check-input warning-checkbox" checked="{warning.isConfirmed}"/>
 				&nbsp;&nbsp;
@@ -62,38 +48,11 @@
 				</f:format.raw>
 			</div>
 		</f:for>
-
-		<script type="text/javascript" defer="defer">
-			$(document).ready(function () {
-				let label
-				let forLabel
-				<f:for each="{validationResults.warnings}" as="warning" key="warningKey">
-					label = $('#{warning.id}Label')
-					label.addClass('warning')
-					forLabel = $('#'+label.attr('for'))
-					forLabel.addClass('warning')
-				</f:for>
-
-			})
-		</script>
 	</f:if>
 
 	<f:if condition="{validationResults.errors}">
-		<script type="text/javascript" defer="defer">
-			$(document).ready(function () {
-				let label
-				let forLabel
-				<f:for each="{object.validationResults.errors}" as="error">
-					label = $('#{error.id}Label')
-					label.addClass('error')
-					forLabel = $('#'+label.attr('for'))
-					forLabel.addClass('error')
-				</f:for>
-			})
-		</script>
-
 		<f:for each="{validationResults.errors}" as="error" key="errorKey">
-			<div class="alert alert-danger" data-errorkey="{prefix}.{errorKey}">
+			<div class="alert alert-danger" data-errorkey="{prefix}.{errorKey}" data-field="{error.id}">
 				<f:translate key="{prefix}.{errorKey}" arguments="{error.arguments}" />
 			</div>
 		</f:for>

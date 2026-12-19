@@ -1,17 +1,7 @@
-<!DOCTYPE html PUBLIC "-//WC//DTD XHTML . Strict//EN" "http://www.w.org/TR/xhtml/DTD/xhtml-strict.dtd">
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true"
-	xmlns="http://www.w.org//xhtml" xml:lang="en" lang="en">
-
-<head>
-	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-</head>
-
-<body>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
 	<f:layout name="Default" />
 	<f:section name="content">
-		<f:asset.script identifier="jquery.min.js" priority="true"
-			src="EXT:cy_lending/Resources/Public/JavaScript/jquery/jquery.min.js" />
 		<nav>
 			<f:variable name="calendarTab" value="calendar" />
 			<f:variable name="lending" value="lending" />
@@ -21,7 +11,7 @@
 					id="nav-calendar-tab" data-bs-toggle="tab" data-bs-target="#nav-calendar" type="button" role="tab"
 					aria-controls="nav-calendar"
 					aria-selected="{f:if(condition:'{tab} === \'calendar\' ', then: 'true', else:'false')}"
-					onclick="updateCalendar(this)">
+					data-update-calendar="1">
 					<f:translate key="lending.overview.tab.calendar" />
 				</button>
 				<button class="nav-link {f:if(condition:'{tab} === \'lending\' ', then: 'active')}" id="nav-lending-tab"
@@ -58,17 +48,13 @@
 				</button>
 			</div>
 		</nav>
-		<div class="tab-content" id="nav-tabContent">
+		<div class="tab-content js-lending" id="nav-tabContent"
+			data-max-quantity-uri="{f:uri.action( controller:'AjaxConnect', action:'getMaxQuantity', absolute='true', arguments:{ceUid:ceUid })}"
+			data-until-offset="{untilOffset}">
 			<div class="tab-pane fade {f:if(condition:'{tab} === \'calendar\'', then: 'show active')} "
 				id="nav-calendar" role="calendar" aria-labelledby="nav-calendar-tab">
 				<f:render partial="calendar" arguments="{_all}" />
 			</div>
-			<f:format.raw>
-				<script defer="defer">
-					{untilOffset}
-					let getMaxQuantityUrl = "{f:uri.action( controller:'AjaxConnect', action:'getMaxQuantity', absolute='true', arguments:{ceUid:ceUid })}"
-				</script>
-			</f:format.raw>
 
 			<div class="tab-pane fade {f:if(condition:'{tab} === \'lending\' ', then: 'show active')} pt-3"
 				id="nav-lending" role="lending" aria-labelledby="nav-lending-tab">
@@ -88,9 +74,7 @@
 				⌛
 			</div>
 		</div>
-		<f:asset.script identifier="reserveForm.js" priority="true" defer="defer"
-			src="EXT:cy_lending/Resources/Public/JavaScript/reserveForm.js" />
+		<f:asset.script identifier="lending_reserveForm.js" defer="defer"
+			src="EXT:cy_lending/Resources/Public/JavaScript/Src/reserveForm.js" />
 	</f:section>
-</body>
-
 </html>

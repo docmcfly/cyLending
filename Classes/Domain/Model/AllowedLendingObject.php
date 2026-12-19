@@ -12,7 +12,7 @@ use Cylancer\CyLending\Service\LendingService;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class AllowedLendingObject
@@ -67,8 +67,7 @@ class AllowedLendingObject
     }
     public function updateAvailabilities(LendingService $lendingService): void
     {
-        $max = $lendingService->calculateMaximumFrom($this->lending);
-        $this->setAvailableQuantity($this->lendingObject->getQuantity() - $max);
+        $this->setAvailableQuantity($lendingService->getAvailableQuantity($this->lending, $this->lendingObject));
     }
     public function getLendingObject(): LendingObject
     {

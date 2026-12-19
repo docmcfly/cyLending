@@ -10,8 +10,8 @@ use Cylancer\CyLending\Domain\Model\FrontendUserGroup;
 use Symfony\Component\Mime\Address;
 use TYPO3\CMS\Core\Mail\FluidEmail;
 use TYPO3\CMS\Core\Mail\MailerInterface;
+use TYPO3\CMS\Core\Mail\TemplatedEmailFactory;
 use TYPO3\CMS\Core\SingletonInterface;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\MailUtility;
 use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
@@ -23,7 +23,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2026 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -44,6 +44,8 @@ class SendService implements SingletonInterface
         private readonly FrontendUserGroupRepository $frontendUserGroupRepository,
         private readonly FrontendUserRepository $frontendUserRepository,
         private readonly FrontendUserService $frontendUserService,
+        private readonly TemplatedEmailFactory $templatedEmailFactory,
+        private readonly MailerInterface $mailer,
     ) {
     }
 
@@ -69,9 +71,8 @@ class SendService implements SingletonInterface
             /** @var FrontendUser $receiver */
             foreach ($this->frontendUserRepository->getUsersOfGroups($groups, $frontendUserStorageUids) as $receiver) {
                 if (!empty($receiver->getEmail())) {
-                    $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+                    $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
                     $fluidEmail
-                        ->setRequest($request)
                         ->to(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()))
                         ->from(new Address(
                             MailUtility::getSystemFromAddress(),
@@ -84,7 +85,7 @@ class SendService implements SingletonInterface
                         ->assign('language', $language)
                         ->assign('user', $receiver)
                     ;
-                    GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+                    $this->mailer->send($fluidEmail);
                 }
             }
         }
@@ -117,9 +118,8 @@ class SendService implements SingletonInterface
             /** @var FrontendUser $receiver */
             foreach ($this->frontendUserRepository->getUsersOfGroups($groups, $frontendUserStorageUids) as $receiver) {
                 if (!empty($receiver->getEmail())) {
-                    $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+                    $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
                     $fluidEmail
-                        ->setRequest($request)
                         ->to(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()))
                         ->from(new Address(
                             MailUtility::getSystemFromAddress(),
@@ -132,7 +132,7 @@ class SendService implements SingletonInterface
                         ->assign('language', $language)
                         ->assign('user', $receiver)
                     ;
-                    GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+                    $this->mailer->send($fluidEmail);
                 }
             }
         }
@@ -161,9 +161,8 @@ class SendService implements SingletonInterface
         }
 
         if (!empty($receivers)) {
-            $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+            $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
             $fluidEmail
-                ->setRequest($request)
                 ->from(new Address(
                     MailUtility::getSystemFromAddress(),
                     LocalizationUtility::translate('message.approver.email.senderName', SendService::EXTENSION_NAME)
@@ -178,7 +177,7 @@ class SendService implements SingletonInterface
             foreach ($receivers as $receiver) {
                 $fluidEmail->addBcc(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()));
             }
-            GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+            $this->mailer->send($fluidEmail);
         }
 
     }
@@ -193,10 +192,9 @@ class SendService implements SingletonInterface
     public function informPreviousBorrower(Lending $availabilityRequest, RequestInterface $request, string $language): void
     {
         $receiver = $availabilityRequest->getBorrower();
-        if ($receiver != null && !empty($receiver->getEmail())) {
-            $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+        if (!empty($receiver->getEmail())) {
+            $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
             $fluidEmail
-                ->setRequest($request)
                 ->to(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()))
                 ->from(new Address(
                     MailUtility::getSystemFromAddress(),
@@ -204,38 +202,37 @@ class SendService implements SingletonInterface
                 ))
                 ->subject(LocalizationUtility::translate('message.informPreviousBorrower.email.subject', SendService::EXTENSION_NAME))
                 ->format(FluidEmail::FORMAT_BOTH) // send HTML and plaintext mail
-                ->setTemplate(SendService::INFORM_PREVIOUS_BORROWER_MAIL_TEMPLATE, )
+                ->setTemplate(SendService::INFORM_PREVIOUS_BORROWER_MAIL_TEMPLATE)
                 ->assign('user', $receiver)
                 ->assign('language', $language)
                 ->assign('availabilityRequest', $availabilityRequest)
             ;
-            GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+            $this->mailer->send($fluidEmail);
         }
     }
 
     /**
-     * @param Lending $availabilityRequest
-     * @param RequestInterface $request
+     * @param \Cylancer\CyLending\Domain\Model\Lending $availabilityRequest
+     * @param \TYPO3\CMS\Extbase\Mvc\RequestInterface $request
      * @param string $language
      * @return void
      */
     public function sendAvailabilityRequestResultMail(Lending $availabilityRequest, RequestInterface $request, string $language): void
     {
         $receiver = $availabilityRequest->getBorrower();
-        if ($receiver != null &&!empty($receiver->getEmail())) {
-            $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+        if (!empty($receiver->getEmail())) {
+            $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
             $fluidEmail
-                ->setRequest($request)
                 ->to(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()))
                 ->from(new Address(MailUtility::getSystemFromAddress(), LocalizationUtility::translate('message.borrower.email.senderName', SendService::EXTENSION_NAME)))
                 ->subject(LocalizationUtility::translate('message.borrower.email.subject', SendService::EXTENSION_NAME))
                 ->format(FluidEmail::FORMAT_BOTH) // send HTML and plaintext mail
-                ->setTemplate(SendService::AVAILABILITY_REQUEST_RESULT_MAIL_TEMPLATE, )
+                ->setTemplate(SendService::AVAILABILITY_REQUEST_RESULT_MAIL_TEMPLATE)
                 ->assign('user', $receiver)
                 ->assign('language', $language)
                 ->assign('availabilityRequest', $availabilityRequest)
             ;
-            GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+            $this->mailer->send($fluidEmail);
         }
     }
 
@@ -259,20 +256,19 @@ class SendService implements SingletonInterface
                 }
             }
             if (!empty($receivers)) {
-                $fluidEmail = GeneralUtility::makeInstance(FluidEmail::class);
+                $fluidEmail = $this->templatedEmailFactory->createFromRequest($request);
                 $fluidEmail
-                    ->setRequest($request)
                     ->from(new Address(MailUtility::getSystemFromAddress(), LocalizationUtility::translate('message.observer.email.senderName', SendService::EXTENSION_NAME)))
                     ->subject(LocalizationUtility::translate('message.observer.email.subject', SendService::EXTENSION_NAME))
                     ->format(FluidEmail::FORMAT_BOTH) // send HTML and plaintext mail
-                    ->setTemplate(SendService::OBSERVER_MAIL_TEMPLATE, )
+                    ->setTemplate(SendService::OBSERVER_MAIL_TEMPLATE)
                     ->assign('language', $language)
                     ->assign('availabilityRequest', $availabilityRequest)
                 ;
                 foreach ($receivers as $receiver) {
                     $fluidEmail->addBcc(new Address($receiver->getEmail(), $receiver->getFirstName() . ' ' . $receiver->getLastName()));
                 }
-                GeneralUtility::makeInstance(MailerInterface::class)->send($fluidEmail);
+                $this->mailer->send($fluidEmail);
             }
         }
     }

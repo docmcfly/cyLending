@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2019-11-29T21:51:04Z" product-name="cynewsletter">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_be.xlf" product-name="cy_lending">
 		<header/>
 		<body>
-
-				<!-- Plugin group -->
-				<trans-unit id="plugins.group.cyLending.name">
-					<source>Loan of objects</source>
-				</trans-unit>
+			<trans-unit id="plugins.group.cyLending.name">
+				<source>Loan of objects</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

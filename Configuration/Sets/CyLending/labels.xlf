@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Configuration/Sets/CyLending/labels.xlf" product-name="cy_lending">
+		<header/>
+		<body>
+			<trans-unit id="label">
+				<source>Lending</source>
+			</trans-unit>
+			<trans-unit id="categories.cyLending">
+				<source>Lending</source>
+			</trans-unit>
+			<trans-unit id="settings.cyLending.view.templateRootPath">
+				<source>Path to the templates (frontend)</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyLending.view.templateRootPath">
+				<source>Optional folder with own templates, e.g. EXT:my_sitepackage/Resources/Private/Templates/</source>
+			</trans-unit>
+			<trans-unit id="settings.cyLending.view.partialRootPath">
+				<source>Path to the partials (frontend)</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyLending.view.partialRootPath">
+				<source>Optional folder with own partials, e.g. EXT:my_sitepackage/Resources/Private/Partials/</source>
+			</trans-unit>
+			<trans-unit id="settings.cyLending.view.layoutRootPath">
+				<source>Path to the layouts (frontend)</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyLending.view.layoutRootPath">
+				<source>Optional folder with own layouts, e.g. EXT:my_sitepackage/Resources/Private/Layouts/</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

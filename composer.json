@@ -1,33 +1,57 @@
 {
-    "name": "cylancer/cy_lending",
-    "type": "typo3-cms-extension",
-    "license" : "GPL-2.0-or-later",
-    "description": "A simple TYPO3 extension for lending of objects.",
-    "authors": [
-        {
-            "name": "Clemens Gogolin",
-            "email": "service@cylancer.net",
-            "homepage": "https://github.com/docmcfly/cyLending",
-            "role": "developer"
-        }
-    ],
-    "homepage": "https://github.com/docmcfly/cyLending",
-    "support": {
-        "issues": "https://github.com/docmcfly/cyLending/issues",
-        "source": "https://github.com/docmcfly/cyLending",
-        "docs": "https://github.com/docmcfly/cyLending"
-    },
-	"require" : {
-		"typo3/cms-core" : "^13.4"
+	"name": "cylancer/cy_lending",
+	"type": "typo3-cms-extension",
+	"description": "Lending of objects - A simple TYPO3 extension to organize the lending of objects: frontend users request objects for a period of time, a group approves the requests (or they are approved automatically) and a calendar shows which objects are lent.",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "Clemens Gogolin",
+			"email": "service@cylancer.net",
+			"homepage": "https://github.com/docmcfly/cyLending",
+			"role": "developer"
+		}
+	],
+	"homepage": "https://github.com/docmcfly/cyLending",
+	"support": {
+		"issues": "https://github.com/docmcfly/cyLending/issues",
+		"source": "https://github.com/docmcfly/cyLending",
+		"docs": "https://github.com/docmcfly/cyLending"
 	},
-    "autoload": {
-        "psr-4": {
-            "Cylancer\\CyLending\\": "Classes/"
-        }
-    },
-    "extra": {
-        "typo3/cms": {
-            "extension-key": "cylending"
-        }
-    }
+	"require": {
+		"php": "^8.2",
+		"typo3/cms-core": "^14.3",
+		"typo3/cms-extbase": "^14.3",
+		"typo3/cms-fluid": "^14.3",
+		"typo3/cms-frontend": "^14.3",
+		"typo3/cms-scheduler": "^14.3",
+		"bk2k/bootstrap-package": "^16.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Cylancer\\CyLending\\": "Classes/"
+		}
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "cy_lending",
+			"version": "6.8.1",
+			"Package": {
+				"providesPackages": {}
+			}
+		}
+	},
+	"keywords": [
+		"TYPO3 CMS",
+		"lending",
+		"loan",
+		"frontend user"
+	],
+	"autoload-dev": {
+		"psr-4": {
+			"Cylancer\\CyLending\\Tests\\": "Tests/"
+		}
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^12.0 || ^13.0"
+	}
 }

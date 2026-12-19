@@ -1,0 +1,26 @@
+# This file is part of the "lending" Extension for TYPO3 CMS.
+#
+# For the full copyright and license information, please read the
+# LICENSE.txt file that was distributed with this source code.
+#
+# (c) 2025-2026 C. Gogolin <service@cylancer.net>
+
+# Paths of own templates: site settings (Site Management > Sites > Settings)
+plugin.tx_cylending {
+	view {
+		templateRootPaths {
+			0 = EXT:cy_lending/Resources/Private/Templates/
+			10 = {$cyLending.view.templateRootPath}
+		}
+
+		partialRootPaths {
+			0 = EXT:cy_lending/Resources/Private/Partials/
+			10 = {$cyLending.view.partialRootPath}
+		}
+
+		layoutRootPaths {
+			0 = EXT:cy_lending/Resources/Private/Layouts/
+			10 = {$cyLending.view.layoutRootPath}
+		}
+	}
+}
