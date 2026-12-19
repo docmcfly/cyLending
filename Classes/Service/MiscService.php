@@ -12,7 +12,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2026 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -33,6 +33,10 @@ class MiscService implements SingletonInterface
             foreach ($cat['lDEF'] as $key => $value) {
                 $return[substr($key, 9)] = $value['vDEF'];
             }
+        }
+        // plugins, which were saved before the key was renamed (frontendUserStroageUids)
+        if (empty($return['frontendUserStorageUids']) && !empty($return['frontendUserStroageUids'])) {
+            $return['frontendUserStorageUids'] = $return['frontendUserStroageUids'];
         }
         return $return;
     }

@@ -14,7 +14,7 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
-use TYPO3\CMS\Core\Database\ConnectionPool;
+
 /**
  *
  * This file is part of the "lending" Extension for TYPO3 CMS.
@@ -22,7 +22,7 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -36,8 +36,6 @@ class LendingService implements SingletonInterface
         private readonly ValidationService $validationService,
         private readonly PersistenceManager $persistenceManager,
         private readonly SendService $sendService,
-        private readonly ConnectionPool $connectionPool,
-
     ) {
     }
 
@@ -47,7 +45,7 @@ class LendingService implements SingletonInterface
      * @param int[] $storagePids
      * @return array
      */
-    public function getVisualAvailabilityRequestsAsEventsOf(int $year, int $month, array $storagePids = NULL): array
+    public function getVisualAvailabilityRequestsAsEventsOf(int $year, int $month, ?array $storagePids = null): array
     {
         if ($storagePids != null) {
             $querySettings = GeneralUtility::makeInstance(Typo3QuerySettings::class);
@@ -81,7 +79,7 @@ class LendingService implements SingletonInterface
                 $description .= ' (' . $lending->getQuantity() . ' ' . LocalizationUtility::translate($key, 'cy_lending') . ')';
             }
             $event['description'] = $description;
-            $event['responsible'] = $this->getBoworrerName($lending);
+            $event['responsible'] = $lending->getBorrower()->getFirstName() . ' ' . $lending->getBorrower()->getLastName();
             $event['backgroundColor'] = $lendingObject->getColor();
             $event['striped'] = $lending->getState() == Lending::STATE_AVAILABILITY_REQUEST;
 
@@ -90,27 +88,66 @@ class LendingService implements SingletonInterface
         return $events;
     }
 
-    private function getBoworrerName(Lending $lending): string
-    {
-
-        if ($lending->getBorrower() != null) {
-            return $this->frontendUserService->getFrontendUserName($lending->getBorrower());
-        }
-
-        $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('tx_cylending_domain_model_lending');
-
-        $row = $connection->select(
-            ['borrower'],
-            'tx_cylending_domain_model_lending',
-            ['uid' => $lending->getUid()]
-        )->fetchAssociative();
-
-        return $this->frontendUserService->getFrontendUserName($row ? (int) $row['borrower'] : null);
-    }
-
     public function calculateMaximumFrom(Lending $lending): int
     {
         return $this->calculateMaximum($this->lendingRepository->getOverlapsAvailabilityRequests($lending));
+    }
+
+    /**
+     * How many pieces of the object are free in the period of the lending (approved lendings are subtracted).
+     * The single place for this calculation: validation, form and AJAX use it.
+     */
+    public function getAvailableQuantity(Lending $lending, LendingObject $lendingObject): int
+    {
+        // an overbookable object can always be asked for, the overlap is only a warning
+        if ($lendingObject->isOverbookable()) {
+            return $lendingObject->getQuantity();
+        }
+        // high priority: all other lendings give way, if necessary
+        if ($lending->getHighPriority()) {
+            return $lendingObject->getQuantity();
+        }
+        return $lendingObject->getQuantity() - $this->calculateMaximumFrom($lending);
+    }
+
+    /**
+     * The approved lendings which have to give way for a lending with high priority.
+     * There can be only one with high priority: overlapping ones with high priority always give way.
+     * The others give way only if the free pieces are not enough, then all of them.
+     * An overbookable object has only one piece, so every overlapping lending gives way.
+     *
+     * @return Lending[]
+     */
+    public function getLendingsToDisplace(Lending $lending): array
+    {
+        $object = $lending->getObject();
+        if (!$lending->getHighPriority() || $object === null) {
+            return [];
+        }
+        $priority = [];
+        $others = [];
+        /** @var Lending $overlap */
+        foreach ($this->lendingRepository->getOverlapsAvailabilityRequests($lending) as $overlap) {
+            if ($overlap->getHighPriority()) {
+                $priority[] = $overlap;
+            } else {
+                $others[] = $overlap;
+            }
+        }
+        if (!$object->isOverbookable() && $object->getQuantity() - $this->calculateMaximum($others) >= $lending->getQuantity()) {
+            return $priority;
+        }
+        return array_merge($priority, $others);
+    }
+
+    /**
+     * How many pieces are asked for by open availability requests in the period of the lending.
+     */
+    public function getRequestedQuantity(Lending $lending): int
+    {
+        return $this->calculateMaximum(
+            $this->lendingRepository->getOverlapsAvailabilityRequests($lending, LendingRepository::NO_LIMIT, Lending::STATE_AVAILABILITY_REQUEST)
+        );
     }
 
     public function calculateMaximum(QueryResultInterface|array $lendings): int
@@ -187,9 +224,9 @@ class LendingService implements SingletonInterface
         ]);
 
     }
-    public function reserve(
+public function reserve(
         Lending $toReserve,
-        array $confirmedWarnings = [],
+        array $confirmedWarnings,
         int $ceUid,
         RequestInterface $request,
         string $language,
@@ -255,7 +292,7 @@ class LendingService implements SingletonInterface
                 $this->sendService->sendApproverEMails(
                     $toReserve,
                     $this->getPageId($request),
-                    GeneralUtility::intExplode(',', $flexformSettings['frontendUserStroageUids']),
+                    GeneralUtility::intExplode(',', $flexformSettings['frontendUserStorageUids']),
                     $request,
                     $language
                 );
@@ -276,7 +313,7 @@ class LendingService implements SingletonInterface
      */
     public function approve(
         Lending $availabilityRequest,
-        array $confirmedWarnings = [],
+        array $confirmedWarnings,
         int $ceUid,
         RequestInterface $request,
         string $language,
@@ -293,6 +330,9 @@ class LendingService implements SingletonInterface
 
         if ($validationResults->isOkay()) {
 
+            // determined before the request is approved itself
+            $lendingsToDisplace = $this->getLendingsToDisplace($availabilityRequest);
+
             $availabilityRequest->setState(Lending::STATE_APPROVED);
             $availabilityRequest->setApprover($this->frontendUserService->getCurrentUser());
 
@@ -300,15 +340,11 @@ class LendingService implements SingletonInterface
 
             $previousBorrowerRequests = [];
 
-            if ($availabilityRequest->getHighPriority()) {
-                foreach ($this->lendingRepository->getOverlapsAvailabilityRequests($availabilityRequest) as $req) {
-                    if ($req->getState() == Lending::STATE_APPROVED) {
-                        $req->setApprover($this->frontendUserService->getCurrentUser());
-                        $req->setState(Lending::STATE_AVAILABILITY_REQUEST);
-                        $this->lendingRepository->update($req);
-                        $previousBorrowerRequests[] = $req;
-                    }
-                }
+            foreach ($lendingsToDisplace as $req) {
+                $req->setApprover($this->frontendUserService->getCurrentUser());
+                $req->setState(Lending::STATE_AVAILABILITY_REQUEST);
+                $this->lendingRepository->update($req);
+                $previousBorrowerRequests[] = $req;
             }
 
             $this->persistenceManager->persistAll();
@@ -331,7 +367,7 @@ class LendingService implements SingletonInterface
             );
             $this->sendService->informObserverGroup(
                 $availabilityRequest,
-                GeneralUtility::intExplode(',', $flexformSettings['frontendUserStroageUids']),
+                GeneralUtility::intExplode(',', $flexformSettings['frontendUserStorageUids']),
                 $request,
                 $language
             );
@@ -346,8 +382,8 @@ class LendingService implements SingletonInterface
 
     /**
      * Summary of reject
-     * @param Lending|int $availabilityRequest
-     * @param RequestInterface $request
+     * @param \Cylancer\CyLending\Domain\Model\Lending|int $availabilityRequest
+     * @param \TYPO3\CMS\Extbase\Mvc\RequestInterface $request
      * @param string $language
      * @param array $flexformSettings
      * @return ValidationResults
@@ -378,7 +414,7 @@ class LendingService implements SingletonInterface
             );
             $this->sendService->informObserverGroup(
                 $availabilityRequest,
-                GeneralUtility::intExplode(',', $flexformSettings['frontendUserStroageUids'], TRUE),
+                GeneralUtility::intExplode(',', $flexformSettings['frontendUserStorageUids'], TRUE),
                 $request,
                 $language
             );
@@ -389,18 +425,18 @@ class LendingService implements SingletonInterface
     }
 
     /**
-     * @param Lending $myLending
-     * @param RequestInterface $request
+     * @param \Cylancer\CyLending\Domain\Model\Lending $availabilityRequest
+     * @param \TYPO3\CMS\Extbase\Mvc\RequestInterface $request
      * @param string $language
-     * @param int[] $frontendUserStroageUids
-     * @param Lending|null $myLending
-     * @return ValidationResults
+     * @param int[] $frontendUserStorageUids
+     * @param \Cylancer\CyLending\Domain\Model\Lending|null $myLending
+     * @return \Cylancer\CyLending\Domain\Model\ValidationResults
      */
     public function cancelMyLendingAction(
         Lending $myLending,
         RequestInterface $request,
         string $language,
-        array $frontendUserStroageUids
+        array $frontendUserStorageUids
     ): ValidationResults {
 
         /** @var ValidationResults $validationResults */
@@ -415,7 +451,7 @@ class LendingService implements SingletonInterface
 
             $this->sendService->informAboutCanceling(
                 $myLending,
-                $frontendUserStroageUids,
+                $frontendUserStorageUids,
                 $request,
                 $language
             );
@@ -426,17 +462,18 @@ class LendingService implements SingletonInterface
     }
 
     /**
-     * @param Lending $availabilityRequest
-     * @param RequestInterface $request
+     * @param \Cylancer\CyLending\Domain\Model\Lending $availabilityRequest
+     * @param \TYPO3\CMS\Extbase\Mvc\RequestInterface $request
      * @param string $language
-     * @param int[] $frontendUserStroageUids
-     * @return ValidationResults
+     * @param int[] $frontendUserStorageUids
+     * @param \Cylancer\CyLending\Domain\Model\Lending|null $myLending
+     * @return \Cylancer\CyLending\Domain\Model\ValidationResults
      */
     public function cancelMyAvailabilityRequest(
         Lending $availabilityRequest,
         RequestInterface $request,
         string $language,
-        array $frontendUserStroageUids
+        array $frontendUserStorageUids
     ): ValidationResults {
 
         /** @var ValidationResults $validationResults */
@@ -451,7 +488,7 @@ class LendingService implements SingletonInterface
 
             $this->sendService->informAboutCanceling(
                 $availabilityRequest,
-                $frontendUserStroageUids,
+                $frontendUserStorageUids,
                 $request,
                 $language
             );

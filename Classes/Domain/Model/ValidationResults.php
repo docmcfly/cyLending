@@ -9,7 +9,7 @@ namespace Cylancer\CyLending\Domain\Model;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -169,10 +169,16 @@ class ValidationResults
     public function setConfirmedWarnings(array $confirmedWarnings): self
     {
         $this->confirmedWarnings = $confirmedWarnings;
-        foreach ($this->warnings as $warning) {
+        foreach ($this->warnings as &$warning) {
             $warning['isConfirmed'] = $this->isConfirmed($warning['id']);
         }
+        unset($warning);
         return $this;
+    }
+
+    public function removeWarnings(): void
+    {
+        $this->warnings = [];
     }
 
     public function clear(): void

@@ -7,7 +7,7 @@
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -68,28 +68,11 @@ ExtensionUtility::configurePlugin(
 
 
 // E-Mail-Templates
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-ApproverMessageMail'] = 'EXT:cy_lending/Resources/Private/Templates/ApproverMessageMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-ApproverMessageMail'] = 'EXT:cy_lending/Resources/Private/Layouts/ApproverMessageMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-ApproverMessageMail'] = 'EXT:cy_lending/Resources/Private/Partials/ApproverMessageMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-AvailabilityRequestResultMail'] = 'EXT:cy_lending/Resources/Private/Templates/AvailabilityRequestResultMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-AvailabilityRequestResultMail'] = 'EXT:cy_lending/Resources/Private/Layouts/AvailabilityRequestResultMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-AvailabilityRequestResultMail'] = 'EXT:cy_lending/Resources/Private/Partials/AvailabilityRequestResultMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-InformCancelLendingMail'] = 'EXT:cy_lending/Resources/Private/Templates/InformCancelLendingMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-InformCancelLendingMail'] = 'EXT:cy_lending/Resources/Private/Layouts/InformCancelLendingMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-InformCancelLendingMail'] = 'EXT:cy_lending/Resources/Private/Partials/InformCancelLendingMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-InformCancelAvailabilityRequestMail'] = 'EXT:cy_lending/Resources/Private/Templates/InformCancelAvailabilityRequestMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-InformCancelAvailabilityRequestMail'] = 'EXT:cy_lending/Resources/Private/Layouts/InformCancelAvailabilityRequestMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-InformCancelAvailabilityRequestMail'] = 'EXT:cy_lending/Resources/Private/Partials/InformCancelAvailabilityRequestMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-InformPreviousBorrowerMail'] = 'EXT:cy_lending/Resources/Private/Templates/InformPreviousBorrowerMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-InformPreviousBorrowerMail'] = 'EXT:cy_lending/Resources/Private/Layouts/InformPreviousBorrowerMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-InformPreviousBorrowerMail'] = 'EXT:cy_lending/Resources/Private/Partials/InformPreviousBorrowerMail/';
-
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']['cyLending-ObserverMessageMail'] = 'EXT:cy_lending/Resources/Private/Templates/ObserverMessageMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths']['cyLending-ObserverMessageMail'] = 'EXT:cy_lending/Resources/Private/Layouts/ObserverMessageMail/';
-$GLOBALS['TYPO3_CONF_VARS']['MAIL']['partialRootPaths']['cyLending-ObserverMessageMail'] = 'EXT:cy_lending/Resources/Private/Partials/ObserverMessageMail/';
-
-
+// Numeric keys: the TemplatedEmailFactory fails with string keys if a site sets own e-mail paths
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327221] = 'EXT:cy_lending/Resources/Private/Templates/ApproverMessageMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327222] = 'EXT:cy_lending/Resources/Private/Templates/AvailabilityRequestResultMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327223] = 'EXT:cy_lending/Resources/Private/Templates/InformCancelLendingMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327224] = 'EXT:cy_lending/Resources/Private/Templates/InformCancelAvailabilityRequestMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327225] = 'EXT:cy_lending/Resources/Private/Templates/InformPreviousBorrowerMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1796327226] = 'EXT:cy_lending/Resources/Private/Templates/ObserverMessageMail/';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['layoutRootPaths'][1796327221] = 'EXT:cy_lending/Resources/Private/Layouts/';

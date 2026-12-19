@@ -1,88 +1,104 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_db.xlf" date="2020-01-09T21:28:55Z" product-name="cylending">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_db.xlf" product-name="cy_lending">
+		<header/>
 		<body>
-			<trans-unit id="tx_cylending_domain_model_product_lending.lending">
+			<trans-unit id="tx_cylending_domain_model_lending">
 				<source>Lending</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.object">
+			<trans-unit id="tx_cylending_domain_model_lending.object">
 				<source>Lending object</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.from">
+			<trans-unit id="tx_cylending_domain_model_lending.from">
 				<source>From</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.until">
+			<trans-unit id="tx_cylending_domain_model_lending.until">
 				<source>Until</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.borrower">
+			<trans-unit id="tx_cylending_domain_model_lending.borrower">
 				<source>Borrower</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.purpose">
+			<trans-unit id="tx_cylending_domain_model_lending.purpose">
 				<source>Purpose</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.highPriority">
+			<trans-unit id="tx_cylending_domain_model_lending.high_priority">
 				<source>High priority</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state">
+			<trans-unit id="tx_cylending_domain_model_lending.state">
 				<source>State</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.unknown">
+			<trans-unit id="tx_cylending_domain_model_lending.state.unknown">
 				<source>Unknown</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.availabilityRequest">
-				<source>Availabitility request</source>
+			<trans-unit id="tx_cylending_domain_model_lending.state.availabilityRequest">
+				<source>Availability request</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.approved">
+			<trans-unit id="tx_cylending_domain_model_lending.state.approved">
 				<source>Approved</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.rejected">
+			<trans-unit id="tx_cylending_domain_model_lending.state.rejected">
 				<source>Rejected</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.canceled">
+			<trans-unit id="tx_cylending_domain_model_lending.state.canceled">
 				<source>Canceled</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.approver">
+			<trans-unit id="tx_cylending_domain_model_lending.approver">
 				<source>Approver</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.quantity">
-				<source>Total amount</source>
+			<trans-unit id="tx_cylending_domain_model_lending.quantity">
+				<source>Quantity</source>
 			</trans-unit>
-
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.object">
-				<source>Lending object </source>
-			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.groupName">
-				<source>Group name</source>
-			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.objectTitle">
+			<trans-unit id="tx_cylending_domain_model_lendingobject">
 				<source>Lending object</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.objectColor">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.group_name">
+				<source>Group name</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.title">
+				<source>Lending object</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.color">
 				<source>Lending object color</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.approverGroup">
-				<source>The approver group</source>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group">
+				<source>Approver group</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.approverGroup.none">
-				<source>None approver group (=&gt; automatic appovement)</source>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group.description">
+				<source>Members of this group approve the lending requests of this object. Without an approver group, requests are approved automatically.</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.observerGroup">
-				<source>The observer group</source>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group.none">
+				<source>No group (automatic approval)</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.observerGroup.none">
-				<source>None observer group</source>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group">
+				<source>Observer group</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.highPriorityGroup">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group.description">
+				<source>Members of this group are informed by e-mail about new and canceled lendings of this object.</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group.none">
+				<source>No group</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group">
 				<source>Can lend with high priority (group)</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.highPriorityGroup.none">
-				<source>None high priority group</source>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group.description">
+				<source>Members of this group can lend this object with high priority. A lending with high priority overrides existing lendings.</source>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.quantity">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group.none">
+				<source>No group</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.quantity">
 				<source>Total amount</source>
 			</trans-unit>
-
+			<trans-unit id="tx_cylending_domain_model_lendingobject.quantity.description">
+				<source>How many pieces of this object exist. Several pieces can be lent at the same time, up to this amount.</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.allow_overbooking">
+				<source>Allow overbooking</source>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.allow_overbooking.description">
+				<source>Overbooking is only possible for objects with a quantity of 1. If it is on, the borrower can lend the object although it is already lent in this period, after confirming a warning. If it is off, the object can only be lent when it is free.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

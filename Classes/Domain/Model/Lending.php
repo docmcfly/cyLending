@@ -15,7 +15,7 @@ use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -82,7 +82,7 @@ class Lending extends AbstractEntity
 		return \DateTimeImmutable::createFromFormat(LendingRepository::SQL_DATE_FORMAT, $this->until);
 	}
 
-	public function setUntil(string $until): self
+	 public function setUntil(string $until): self
 	{
 		$this->until = $until;
 		return $this;
@@ -104,7 +104,7 @@ class Lending extends AbstractEntity
 		return $this;
 	}
 
-	public function getBorrower(): ?FrontendUser
+	 public function getBorrower(): ?FrontendUser
 	{
 		return $this->borrower;
 	}
@@ -114,7 +114,8 @@ class Lending extends AbstractEntity
 		$this->borrower = $borrower;
 		return $this;
 	}
-    public function getPurpose(): ?string
+
+	public function getPurpose(): ?string
 	{
 		return $this->purpose;
 	}
@@ -145,11 +146,6 @@ class Lending extends AbstractEntity
 	{
 		$this->approver = $approver;
 		return $this;
-	}
-
-	public function getApproverUid(): ?int
-	{
-		return $this->_getProperty('approver');
 	}
 
 	public function getHighPriority(): bool

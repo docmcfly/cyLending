@@ -7,7 +7,7 @@
 <f:section name="content">
 <f:translate
 	key="LLL:EXT:cy_lending/Resources/Private/Language/locallang.xlf:message.informPreviousBorrower.email.salutation"
-	arguments="{0:user.firstName, 1:user:user.lastName}" />
+	arguments="{0:user.firstName, 1:user.lastName}" />
 
 <f:translate
 					key="LLL:EXT:cy_lending/Resources/Private/Language/locallang.xlf:message.informPreviousBorrower.email.requestCanceled" />

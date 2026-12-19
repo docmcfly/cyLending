@@ -7,7 +7,7 @@
 <f:section name="content">
 <f:translate
 	key="LLL:EXT:cy_lending/Resources/Private/Language/locallang.xlf:message.borrower.email.salutation"
-	arguments="{0:user.firstName, 1:user:user.lastName}" />
+	arguments="{0:user.firstName, 1:user.lastName}" />
 
 <f:format.stripTags><f:if condition="{availabilityRequest.state} == 2"><f:then><f:translate	key="LLL:EXT:cy_lending/Resources/Private/Language/locallang.xlf:message.borrower.email.yourRequestIsApproved" /></f:then><f:else><f:translate	key="LLL:EXT:cy_lending/Resources/Private/Language/locallang.xlf:message.borrower.email.yourRequestIsRejected" /></f:else></f:if></f:format.stripTags>
 

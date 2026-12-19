@@ -1,7 +1,6 @@
 <?php
 namespace Cylancer\CyLending\Domain\Repository;
 
-use Cylancer\CyLending\Domain\Model\FrontendUser;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
@@ -12,11 +11,11 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
-class FrontendUserRepository extends Repository
+ class FrontendUserRepository extends Repository
 {
 
 
@@ -26,9 +25,9 @@ class FrontendUserRepository extends Repository
         $q = $this->createQuery();
 
         $findInSet = [];
-
+        
         foreach ($usergroups as $ugUid) {
-            $findInSet[] = $q->contains('usergroup', $ugUid);
+            $findInSet[] =  $q->contains('usergroup', $ugUid);
         }
 
         $q->getQuerySettings()->setStoragePageIds($storageUids);
@@ -38,20 +37,5 @@ class FrontendUserRepository extends Repository
         return $q->execute();
 
     }
-
-    public function findFrontendUser(int $uid): ?FrontendUser
-    {
-        $query = $this->createQuery();
-        $qs = $query->getQuerySettings();
-        $query->getQuerySettings()->setIgnoreEnableFields(true);
-        $query->getQuerySettings()->setIncludeDeleted(true);
-        $query->getQuerySettings()->setRespectStoragePage(false);
-        
-        $return =  $query->matching(
-            $query->equals('uid', $uid)
-        )->execute()->getFirst();
-        return $return;
-    }
-
 
 }

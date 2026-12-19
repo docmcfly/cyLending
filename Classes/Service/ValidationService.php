@@ -17,7 +17,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -49,6 +49,7 @@ class ValidationService implements SingletonInterface
         Lending $lending,
         array $confirmedWarnings,
         array $flexformSettings,
+        bool $fromMustBeInFuture = false,
     ): ValidationResults {
 
         /** @var ValidationResults $validationResults */
@@ -58,7 +59,7 @@ class ValidationService implements SingletonInterface
             $validationResults->addError('object.isEmpty');
         }
 
-        if ($lending->getHighPriority()) {
+        if ($lending->getHighPriority() && $lending->getObject() !== null) {
             if ($lending->getObject()->getHighPriorityGroup() == null) {
                 $validationResults->addError('highPriorityNotPossible');
 
@@ -90,8 +91,11 @@ class ValidationService implements SingletonInterface
         if ($from !== false && $until !== false && $from > $until) {
             $validationResults->addError('until.isBeforeFrom');
         } else {
+            // don't ask the hook for a period which is rejected anyway
+            $isPeriodPlausible = $from !== false && $until !== false && $until >= time()
+                && (!$fromMustBeInFuture || $from >= time());
             $reasonsForPreventionService = $flexformSettings['reasonsForPreventionService'];
-            if (!empty($reasonsForPreventionService) && class_exists($reasonsForPreventionService)) {
+            if ($isPeriodPlausible && !empty($reasonsForPreventionService) && class_exists($reasonsForPreventionService)) {
                 $storageUids = GeneralUtility::intExplode(',', $flexformSettings['reasonsForPreventionServiceStorageUids'], TRUE);
                 if (str_starts_with($reasonsForPreventionService, "\\")) {
                     $reasonsForPreventionService = substr($reasonsForPreventionService, 1);
@@ -120,7 +124,9 @@ class ValidationService implements SingletonInterface
             }
 
             // individual objects can also be borrowed several times at the same time
-            if ($lending->getObject()->getQuantity() == 1) {
+            if ($lending->getObject() === null) {
+                // the error 'object.isEmpty' is already set
+            } else if ($lending->getObject()->isOverbookable()) {
                 if (!$lending->getHighPriority() && $this->lendingRepository->existsOverlapsAvailabilityRequests($lending)) {
                     $validationResults->addWarning('existsOverlapsAvailabilityRequests');
                 }
@@ -128,8 +134,7 @@ class ValidationService implements SingletonInterface
                 // if the item is present more than once, the maximum number of pieces may not be exceeded
             } else {
 
-                $max = $this->lendingService->calculateMaximum($this->lendingRepository->getOverlapsAvailabilityRequests($lending));
-                $available = $lending->getObject()->getQuantity() - $max;
+                $available = $this->lendingService->getAvailableQuantity($lending, $lending->getObject());
                 if ($available == 0) {
                     $validationResults->addError('quantity.notAvailable');
                 } else if ($lending->getQuantity() > $available) {
@@ -139,7 +144,7 @@ class ValidationService implements SingletonInterface
                         LocalizationUtility::translate($key, ValidationService::EXTENSION_NAME)
                     ]);
                 } else {
-                    $max = $this->lendingService->calculateMaximum($this->lendingRepository->getOverlapsAvailabilityRequests($lending, LendingRepository::NO_LIMIT, Lending::STATE_AVAILABILITY_REQUEST));
+                    $max = $this->lendingService->getRequestedQuantity($lending);
                     if ($max > 0) {
                         $key = $max == 1 ? 'piece' : 'pieces';
                         $validationResults->addInfo('quantity.availabilityRequests', [
@@ -151,6 +156,10 @@ class ValidationService implements SingletonInterface
                 }
 
             }
+        }
+
+        if ($lending->getQuantity() < 1 && !$validationResults->hasError('quantity.notAvailable')) {
+            $validationResults->addError('quantity.tooSmall');
         }
 
         if (strlen(trim($lending->getPurpose())) === 0) {
@@ -176,7 +185,8 @@ class ValidationService implements SingletonInterface
         $validationResults = $this->validate(
             $lending,
             $confirmedWarnings,
-            $flexformSettings
+            $flexformSettings,
+            fromMustBeInFuture: true,
         );
 
         $validationResults->setConfirmedWarnings($confirmedWarnings);
@@ -195,7 +205,18 @@ class ValidationService implements SingletonInterface
             }
         }
 
+        $this->removeWarningsIfQuantityIsMissing($validationResults);
         return $validationResults;
+    }
+
+    /**
+     * There is nothing to confirm if there are not enough pieces anyway.
+     */
+    private function removeWarningsIfQuantityIsMissing(ValidationResults $validationResults): void
+    {
+        if ($validationResults->hasError('quantity.tooLarge') || $validationResults->hasError('quantity.notAvailable')) {
+            $validationResults->removeWarnings();
+        }
     }
 
     /**
@@ -207,7 +228,7 @@ class ValidationService implements SingletonInterface
      */
     public function validateApprove(
         Lending $lending,
-        array $confirmedWarnings = [],
+        array $confirmedWarnings,
         $flexformSettings,
 
     ): ValidationResults {
@@ -218,23 +239,21 @@ class ValidationService implements SingletonInterface
             $flexformSettings
         );
 
-        if (!$lending->_isNew() && $this->lendingRepository->findByUid($lending->getUid()) == null) {
+        if ($lending->getUid() !== null && $this->lendingRepository->findByUid($lending->getUid()) == null) {
             $validationResults->addError('requestDeleted');
         } else {
             if (!$this->canApproveLendingObject($lending->getObject())) {
                 $validationResults->addError('userNotApprover.approve');
             }
-            if (
-                !$lending->getHighPriority()
-                && $this->lendingRepository->existsOverlapsAvailabilityRequests($lending)
-            ) {
-                $validationResults->addWarning('existsOverlapsAvailabilityRequests');
+            $displaced = count($this->lendingService->getLendingsToDisplace($lending));
+            if ($displaced > 0) {
+                $validationResults->addWarning('displacesLendings', [$displaced]);
             }
             // debug($lending->getState());
             if ($lending->getState() != Lending::STATE_AVAILABILITY_REQUEST) {
                 $validationResults->addError('requestAlreadyBeenProcessed');
             }
-            if (!$validationResults->hasError('until.isEmpty') && $validationResults->hasError('until.invalid')) {
+            if (!$validationResults->hasError('until.isEmpty') && !$validationResults->hasError('until.invalid')) {
                 $until = strtotime($lending->getUntil());
                 if ($until < time()) {
                     $validationResults->addError('until.isInThePast');
@@ -242,6 +261,7 @@ class ValidationService implements SingletonInterface
             }
         }
 
+        $this->removeWarningsIfQuantityIsMissing($validationResults);
         return $validationResults;
     }
 
@@ -250,7 +270,7 @@ class ValidationService implements SingletonInterface
     {
         /** @var ValidationResults $validationResults */
         $validationResults = $availabilityRequest->getValidationResults();
-        if ($availabilityRequest->getBorrower() == null || $availabilityRequest->getBorrower()->getUid() != $this->frontendUserService->getCurrentUserUid()) {
+        if ($availabilityRequest->getBorrower()->getUid() != $this->frontendUserService->getCurrentUserUid()) {
             $validationResults->addError('notYourLending');
         }
         return $validationResults;
@@ -260,7 +280,7 @@ class ValidationService implements SingletonInterface
     {
         /** @var ValidationResults $validationResults */
         $validationResults = $myLending->getValidationResults();
-        if ($myLending->getBorrower() == null || $myLending->getBorrower()->getUid() != $this->frontendUserService->getCurrentUserUid()) {
+        if ($myLending->getBorrower()->getUid() != $this->frontendUserService->getCurrentUserUid()) {
             $validationResults->addError('notYourLending');
         }
         return $validationResults;

@@ -1,113 +1,107 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf" date="2020-01-09T21:28:55Z" product-name="cylending">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf" product-name="cy_lending">
+		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Lending</source>
-				<target state="tanslated">Ausleihe</target>
+				<target state="translated">Ausleihe</target>
 			</trans-unit>
 			<trans-unit id="plugin.description">
 				<source>Shows items already borrowed and you can submit a loan request.</source>
-				<target state="tanslated">Zeigt bereits ausgeliehene Objekte und man kann einen Ausleihantrag stellen.</target>
+				<target state="translated">Zeigt bereits ausgeliehene Objekte und man kann einen Ausleihantrag stellen.</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
-				<target state="tanslated">Einstellungen</target>
-			</trans-unit>
-			<trans-unit id="flexforms_general.settings.approverGroup">
-				<source>Approver group</source>
-				<target state="tanslated">Genehmiger:in-Gruppe</target>
+				<target state="translated">Einstellungen</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.purposes">
-				<source>Purposes</source>
-				<target state="tanslated">Zweck (Vorschläge)</target>
+				<source>Purposes (suggestions)</source>
+				<target state="translated">Zweck (Vorschläge)</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.usualLendingTermHours">
 				<source>Usual lending term (hours)</source>
-				<target state="tanslated">Übliche Ausleihdauer (Stunden)</target>
+				<target state="translated">Übliche Ausleihdauer (Stunden)</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.usualLendingTermMinutes">
 				<source>Usual lending term (minutes)</source>
-				<target state="tanslated">Übliche Ausleihdauer (Minuten)</target>
+				<target state="translated">Übliche Ausleihdauer (Minuten)</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.appointmentSymbol">
 				<source>Appointment symbol</source>
-				<target state="tanslated">Terminsymbol</target>
+				<target state="translated">Terminsymbol</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.appointmentSymbol.description">
 				<source>Is displayed on the calendar day if there is an appointment on this day.</source>
-				<target state="tanslated">Wird am Kalendertag angezeigt, wenn ein Termin an diesem Tag vorliegt</target>
+				<target state="translated">Wird am Kalendertag angezeigt, wenn ein Termin an diesem Tag vorliegt</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.withAppointmentColor">
 				<source>Appointment color</source>
-				<target state="tanslated">Terminfarbe</target>
+				<target state="translated">Terminfarbe</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.withAppointmentColor.description">
-				<source>Calendar day highlighted with this color when an appointment is scheduled on that day.</source>
-				<target state="tanslated">Kalendertag mit dieser Farbe umrahmt, wenn ein Termin an diesem Tag vorliegt</target>
+				<source>The calendar day is highlighted with this color if there is an appointment on this day.</source>
+				<target state="translated">Der Kalendertag wird mit dieser Farbe hervorgehoben, wenn an diesem Tag ein Termin vorliegt.</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.displayAppointmentCounter">
 				<source>Display the appointment counter</source>
-				<target state="tanslated">Anzeigen der Terminanzahl</target>
+				<target state="translated">Anzeigen der Terminanzahl</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.calendarMaxPastMonth">
 				<source>Maximum selectable month in the past</source>
-				<target state="tanslated">Maximal einstellbarer Monat in der Vergangenheit</target>
+				<target state="translated">Maximal einstellbarer Monat in der Vergangenheit</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.calendarMaxPastMonth.description">
 				<source>How many months can you scroll back in the calendar view?</source>
-				<target state="tanslated">Wie viele Monate kann man in der Kalenderansicht in die Vergangenheit blättern?</target>
+				<target state="translated">Wie viele Monate kann man in der Kalenderansicht in die Vergangenheit blättern?</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.calendarMaxFutureMonth">
 				<source>Maximum selectable month in the future</source>
-				<target state="tanslated">Maximal einstellbarer Monat in der Vergangenheit</target>
+				<target state="translated">Maximal einstellbarer Monat in der Zukunft</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.calendarMaxFutureMonth.description">
 				<source>How many months can you scroll forward in the calendar view?</source>
-				<target state="tanslated">Wie viele Monate kann man in der Kalenderansicht in die Zukunft blättern?</target>
+				<target state="translated">Wie viele Monate kann man in der Kalenderansicht in die Zukunft blättern?</target>
 			</trans-unit>
 			<trans-unit id="flexforms_storageLocations.title">
 				<source>Storage locations</source>
-				<target state="tanslated">Speicherorte</target>
+				<target state="translated">Speicherorte</target>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.frontendUserStorageUids">
-				<source>Storage of frontend user</source>
-				<target state="tanslated">Speicherort der Webseitennutzer</target>
+				<source>Storage of the frontend users</source>
+				<target state="translated">Speicherort der Frontend-Nutzenden</target>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.lendingStorageUids">
 				<source>Storage of lendings</source>
-				<target state="tanslated">Speicherort der Ausleihen</target>
+				<target state="translated">Speicherort der Ausleihen</target>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.otherLendingStorageUids">
-				<source>Storage of other lendings</source>
-				<target state="tanslated">Speicherort der weiterer Ausleihen (nur lesen)</target>
+				<source>Storage of other lendings (read only)</source>
+				<target state="translated">Speicherort weiterer Ausleihen (nur lesen)</target>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.lendingObjectStorageUids">
 				<source>Storage of lending objects</source>
-				<target state="tanslated">Speicherort der Ausleihobjekte</target>
+				<target state="translated">Speicherort der Ausleihobjekte</target>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.title">
 				<source>Prevention reasons</source>
-				<target state="tanslated">Verhinderungsgründe</target>
+				<target state="translated">Verhinderungsgründe</target>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceTitle">
 				<source>Title of prevention reason finder</source>
-				<target state="tanslated">Titel des Verhinderungsgrund-Finder</target>
+				<target state="translated">Titel des Verhinderungsgrund-Finders</target>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionService">
 				<source>Prevention reason finder</source>
-				<target state="tanslated">Verhinderungsgrund-Finder</target>
+				<target state="translated">Verhinderungsgrund-Finder</target>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionService.description">
-				<source>Complete class path where a the method:
-					public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array is provided:</source>
-				<target state="tanslated">Vollständiger Klassenpfad, wo ein die Methode:
-					public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array bereitgestellt wird:</target>
+				<source>Full class name that provides the method public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array</source>
+				<target state="translated">Vollständiger Klassenname, der die Methode public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array bereitstellt</target>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceStorageUids">
 				<source>Storage location of the prevention reasons</source>
-				<target state="tanslated">Speicherort der Verhinderungsgründe</target>
+				<target state="translated">Speicherort der Verhinderungsgründe</target>
 			</trans-unit>
 		</body>
 	</file>

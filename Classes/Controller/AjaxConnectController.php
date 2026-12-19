@@ -14,10 +14,13 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\ArrayUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
 use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
-use TYPO3\CMS\Fluid\View\StandaloneView;
+use TYPO3\CMS\Core\View\ViewFactoryData;
+use TYPO3\CMS\Core\View\ViewFactoryInterface;
 
 /**
  *
@@ -26,7 +29,7 @@ use TYPO3\CMS\Fluid\View\StandaloneView;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class AjaxConnectController extends AbstractController
@@ -42,6 +45,7 @@ class AjaxConnectController extends AbstractController
         private readonly FrontendUserService $frontendUserService,
         private readonly SendService $sendService,
         private readonly PersistenceManager $persistenceManager,
+        private readonly ViewFactoryInterface $viewFactory,
     ) {
         parent::__construct(
             $lendingObjectRepository,
@@ -402,33 +406,39 @@ class AjaxConnectController extends AbstractController
         return $return;
     }
 
-    private function createStandaloneView(): StandaloneView
+    /**
+     * The root paths of the plugin (the own paths of the site settings come after the default path of the extension).
+     */
+    private function getViewPaths(string $type, string $defaultPath): array
     {
-        /** @var \TYPO3\CMS\Fluid\View\StandaloneView $view */
-        $view = GeneralUtility::makeInstance(StandaloneView::class);
-        $view->setRequest($this->request);
-        $view->setLayoutRootPaths(["EXT:cy_lending/Resources/Private/Layouts/"]);
-        $view->setPartialRootPaths(["EXT:cy_lending/Resources/Private/Partials/"]);
-        $view->setTemplateRootPaths(["EXT:cy_lending/Resources/Private/Templates/"]);
-        return $view;
-
+        $paths = $this->configurationManager
+            ->getConfiguration(ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK)['view'][$type . 'RootPaths'] ?? [];
+        if (!is_array($paths) || empty($paths)) {
+            return [$defaultPath];
+        }
+        $paths = ArrayUtility::sortArrayWithIntegerKeys($paths);
+        return in_array($defaultPath, $paths) ? $paths : array_merge([$defaultPath], $paths);
     }
-
 
     private function render(string $template, array $variables = []): string
     {
-        $view = $this->createStandaloneView();
-        $view->setTemplate($template);
+        $view = $this->viewFactory->create(new ViewFactoryData(
+            templateRootPaths: $this->getViewPaths('template', 'EXT:cy_lending/Resources/Private/Templates/'),
+            partialRootPaths: $this->getViewPaths('partial', 'EXT:cy_lending/Resources/Private/Partials/'),
+            layoutRootPaths: $this->getViewPaths('layout', 'EXT:cy_lending/Resources/Private/Layouts/'),
+            request: $this->request,
+        ));
         $view->assignMultiple($variables);
-        return $view->render();
+        return $view->render('Default/' . $template);
     }
 
+    /**
+     * Renders the partial via the template "Default/<partial>.html", which only embeds the partial.
+     */
     private function renderPartial(string $partial, array $variables = []): string
     {
-        $view = $this->createStandaloneView();
-        return $view->renderPartial($partial, null, $variables);
+        return $this->render($partial, $variables);
     }
-
 
 
     public function getEventsAction(int $ceUid): ResponseInterface
@@ -472,12 +482,13 @@ class AjaxConnectController extends AbstractController
             $until = $parsedBody['until'];
             $objUid = intval($parsedBody['object']);
             $tmp = new Lending();
-            $tmp->setFrom($from);
-            $tmp->setUntil($until);
+            $tmp->setFrom(date(LendingRepository::SQL_DATE_FORMAT, (int) strtotime((string) $from)));
+            $tmp->setUntil(date(LendingRepository::SQL_DATE_FORMAT, (int) strtotime((string) $until)));
 
             /** @var \Cylancer\CyLending\Domain\Model\LendingObject $obj */
             $obj = $this->lendingObjectRepository->findByUid($objUid);
             $tmp->setObject($obj);
+            $tmp->setHighPriority(!empty($parsedBody['highPriority']));
 
             $flexformSettings = $this->getFlexformSettings($ceUid);
 
@@ -493,7 +504,7 @@ class AjaxConnectController extends AbstractController
             throw new PropagateResponseException(
                 $this->jsonResponse(
                     json_encode([
-                        'result' => $obj->getQuantity() - $this->lendingService->calculateMaximum($this->lendingRepository->getOverlapsAvailabilityRequests($tmp)),
+                        'result' => $this->lendingService->getAvailableQuantity($tmp, $obj),
                         'settings' => $flexformSettings
                     ])
                 ),

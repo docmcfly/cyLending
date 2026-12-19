@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_db.xlf" date="2020-01-09T21:28:55Z" product-name="cylending">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang.xlf" product-name="cy_lending">
+		<header/>
 		<body>
 			<trans-unit id="pieces">
 				<source>Pieces</source>
@@ -9,11 +9,9 @@
 			<trans-unit id="piece">
 				<source>Piece</source>
 			</trans-unit>
-
 			<trans-unit id="validationResults.warnings.help">
-				<source>&lt;strong&gt;Hint:&lt;/strong&gt; You can continue the process if you confirm that you have taken note of this warning by ticking the box in front of the warning.</source>
+				<source>&lt;strong&gt;Hint:&lt;/strong&gt; You can only continue if you confirm that you have taken note of each warning by ticking the box in front of it.</source>
 			</trans-unit>
-
 			<trans-unit id="lending.overview.tab.lending">
 				<source>Lending</source>
 			</trans-unit>
@@ -29,17 +27,6 @@
 			<trans-unit id="lending.overview.tab.myLendings">
 				<source>My lendings</source>
 			</trans-unit>
-
-			<trans-unit id="lending.overview.frontendUser.notfound">
-				<source>Unkown frontend user uid: %s</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.frontendUser.disable">
-				<source>(deactivated)</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.frontendUser.deleted">
-				<source>(deleted)</source>
-			</trans-unit>
-
 			<trans-unit id="lending.overview.availabilityRequest.form.object">
 				<source>Lending object</source>
 			</trans-unit>
@@ -47,7 +34,7 @@
 				<source>Purpose</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.purpose.placeholder">
-				<source>Press cursor down for poposals</source>
+				<source>Press cursor down for suggestions</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.quantity">
 				<source>Quantity</source>
@@ -69,9 +56,6 @@
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.submit.automaticReservation">
 				<source>Automatically reserve</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.availabilityRequest.form.label.reasonsForPreventionFound">
-				<source>Reasons for prevention</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.error.object.isEmpty">
 				<source>Lending object is not specified.</source>
@@ -104,63 +88,47 @@
 				<source>Lending end time is in the past.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.error.quantity.tooLarge">
-				<source>The loan quantity is too large. Only %s %s are available.</source>
+				<source>The loan quantity is too large. Available: %s %s.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.availabilityRequest.form.error.quantity.tooSmall">
+				<source>The loan quantity must be at least 1.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.warning.existsOverlapsAvailabilityRequests">
-				<source>&lt;strong&gt;Exist lendings:&lt;/strong&gt; I made arrangements with the other borrower. </source>
+				<source>&lt;strong&gt;Existing lendings:&lt;/strong&gt; I have made arrangements with the other borrower.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.availabilityRequest.form.warning.displacesLendings">
+				<source>High priority: this replaces overlapping lendings (%s), they become open requests again.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.warning.reasonsForPrevention">
 				<source>List of possible reasons for prevention: %s</source>
 			</trans-unit>
-
-
-
 			<trans-unit id="lending.overview.availabilityRequest.form.info.successful">
-				<source>Availability request send sucessful.</source>
+				<source>Availability request sent successfully.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.info.automaticApproved">
-				<source>Availability request was automatic approved.</source>
+				<source>Availability request was automatically approved.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.availabilityRequest.form.error.automaticApproved">
-				<source>Availability request was not automatic approved. Please contact the webmaster.</source>
+				<source>Availability request was not automatically approved. Please contact the webmaster.</source>
 			</trans-unit>
-
-			<trans-unit id="lending.overview.availabilityRequest.form.button.back">
-				<source>Back to the calendar</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.availabilityRequest.form.button.newLoanRequest">
-				<source>New loan request</source>
-			</trans-unit>
-
 			<trans-unit id="lending.overview.approval.form.error.userNotApprover.approve">
-				<source>You has not the rights to approve a availability request.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.approval.form.error.userNotApprover.highPriorityNotAllowed">
-				<source>You has not the rights to approve a high priotrity availability request.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.approval.form.error.existsOverlapsAvailabilityRequests">
-				<source>The object is already borrowed in this period.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.reject.form.error.userNotApprover.reject">
-				<source>You has not the rights to reject a availability request.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.reject.form.error.requestAlreadyBeenProcessed">
-				<source>The loan request has already been processed. A subsequent rejection is not possible.</source>
+				<source>You have no rights to approve an availability request.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.warning.existsOverlapsAvailabilityRequests">
 				<source>The loan period overlaps with other loans.</source>
 			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.warning.displacesLendings">
+				<source>High priority: approving this replaces overlapping lendings (%s), they become open requests again.</source>
+			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.warning.reasonsForPrevention">
 				<source>List of possible reasons for prevention: %s</source>
 			</trans-unit>
-
 			<trans-unit id="lending.overview.approval.form.info.successful.approved">
-				<source>You have approve the availability request successful.</source>
+				<source>You have approved the availability request successfully.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.info.successful.rejected">
-				<source>You have reject the availability request successful.</source>
+				<source>You have rejected the availability request successfully.</source>
 			</trans-unit>
-
 			<trans-unit id="lending.overview.approval.action.show">
 				<source>To the webpage with the loan requests</source>
 			</trans-unit>
@@ -170,9 +138,8 @@
 			<trans-unit id="lending.overview.approval.action.reject">
 				<source>Reject availability request</source>
 			</trans-unit>
-
 			<trans-unit id="lending.overview.approval.noneEntries">
-				<source>None entry exists</source>
+				<source>There are currently no availability requests</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.error.object.isEmpty">
 				<source>Lending object is not specified.</source>
@@ -195,24 +162,20 @@
 			<trans-unit id="lending.overview.approval.form.error.until.isBeforeFrom">
 				<source>Lending end time is before the start time.</source>
 			</trans-unit>
-			<trans-unit id="lending.overview.approval.form.error.from.isInThePast">
-				<source>Lending start time is in the past.</source>
-			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.error.requestAlreadyBeenProcessed">
-				<source>The request has already been processed</source>
+				<source>The request has already been processed.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.error.quantity.tooLarge">
-				<source>The loan quantity is too large. Only %s %s are available.</source>
+				<source>The loan quantity is too large. Available: %s %s.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.error.quantity.tooSmall">
+				<source>The loan quantity must be at least 1.</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.approval.form.error.requestDeleted">
 				<source>The request is already deleted</source>
 			</trans-unit>
-			<trans-unit id="lending.overview.approval.form.option.ignoreOverlapping">
-				<source>Ignore the time overlapping</source>
-			</trans-unit>
-
 			<trans-unit id="lending.overview.myAvailabilityRequests.noneEntries">
-				<source>There are currently no borrowing requests</source>
+				<source>There are currently no availability requests</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.myAvailabilityRequest.form.object">
 				<source>Lending object</source>
@@ -236,42 +199,8 @@
 				<source>Cancel availability request</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.myAvailabilityRequest.form.info.successful">
-				<source>Availability request canceled sucessful.</source>
+				<source>Availability request canceled successfully.</source>
 			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.object.isEmpty">
-				<source>Lending object is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.purpose.isEmpty">
-				<source>The purpose is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.from.isEmpty">
-				<source>Lending start time is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.until.isEmpty">
-				<source>Lending end time is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.from.invalid">
-				<source>Lending start time is invalid.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.until.invalid">
-				<source>Lending end time is invalid.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.until.isBeforeFrom">
-				<source>Lending end time is before the start time.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.from.isInThePast">
-				<source>Lending start time is in the past.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.requestAlreadyBeenProcessed">
-				<source>The availability request has already been processed</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.requestDeleted">
-				<source>The request is already deleted</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myAvailabilityRequest.form.option.ignoreOverlapping">
-				<source>Ignore the time overlapping</source>
-			</trans-unit>
-
 			<trans-unit id="lending.overview.myLendings.noneEntries">
 				<source>Currently, there are no approved loans</source>
 			</trans-unit>
@@ -297,53 +226,19 @@
 				<source>Cancel lending</source>
 			</trans-unit>
 			<trans-unit id="lending.overview.myLending.form.info.successful">
-				<source>Availability request canceled sucessful.</source>
+				<source>Lending canceled successfully.</source>
 			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.object.isEmpty">
-				<source>Lending object is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.purpose.isEmpty">
-				<source>The purpose is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.from.isEmpty">
-				<source>Lending start time is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.until.isEmpty">
-				<source>Lending end time is not specified.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.from.invalid">
-				<source>Lending start time is invalid.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.until.invalid">
-				<source>Lending end time is invalid.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.until.isBeforeFrom">
-				<source>Lending end time is before the start time.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.from.isInThePast">
-				<source>Lending start time is in the past.</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.requestAlreadyBeenProcessed">
-				<source>The request has already been processed</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.error.requestDeleted">
-				<source>The request is already deleted</source>
-			</trans-unit>
-			<trans-unit id="lending.overview.myLending.form.option.ignoreOverlapping">
-				<source>Ignore the time overlapping</source>
-			</trans-unit>
-
 			<trans-unit id="message.approver.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
 			<trans-unit id="message.approver.email.subject">
-				<source>A new the availability request</source>
+				<source>A new availability request</source>
 			</trans-unit>
 			<trans-unit id="message.approver.email.salutation">
 				<source>Hello,</source>
 			</trans-unit>
 			<trans-unit id="message.approver.email.youHaveRequest">
-				<source>You have availability request:</source>
+				<source>You have a new availability request:</source>
 			</trans-unit>
 			<trans-unit id="message.approver.email.object">
 				<source>Lending object</source>
@@ -363,7 +258,6 @@
 			<trans-unit id="message.approver.email.borrower">
 				<source>Borrower</source>
 			</trans-unit>
-
 			<trans-unit id="message.borrower.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
@@ -385,17 +279,12 @@
 			<trans-unit id="message.borrower.email.purpose">
 				<source>Purpose</source>
 			</trans-unit>
-			<trans-unit id="message.borrower.email.purpose">
-				<source>Purpose</source>
-			</trans-unit>
 			<trans-unit id="message.borrower.email.from">
 				<source>From</source>
 			</trans-unit>
 			<trans-unit id="message.borrower.email.until">
 				<source>Until</source>
 			</trans-unit>
-
-
 			<trans-unit id="message.observer.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
@@ -423,9 +312,6 @@
 			<trans-unit id="message.observer.email.quantity">
 				<source>Quantity</source>
 			</trans-unit>
-			<trans-unit id="message.observer.email.withHighPriority">
-				<source>With high priority!</source>
-			</trans-unit>
 			<trans-unit id="message.observer.email.from">
 				<source>From</source>
 			</trans-unit>
@@ -438,12 +324,11 @@
 			<trans-unit id="message.observer.email.approver">
 				<source>Approver</source>
 			</trans-unit>
-
 			<trans-unit id="message.informPreviousBorrower.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
 			<trans-unit id="message.informPreviousBorrower.email.subject">
-				<source>Your borrowing authorization withdrawn for urgent reasons</source>
+				<source>Your lending approval was withdrawn for urgent reasons</source>
 			</trans-unit>
 			<trans-unit id="message.informPreviousBorrower.email.salutation">
 				<source>Hello %s %s.</source>
@@ -469,7 +354,6 @@
 			<trans-unit id="message.informPreviousBorrower.email.inquiries">
 				<source>If you have any questions, please contact %s %s.</source>
 			</trans-unit>
-
 			<trans-unit id="message.cancelAvailabilityRequest.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
@@ -480,7 +364,7 @@
 				<source>Hello %s %s.</source>
 			</trans-unit>
 			<trans-unit id="message.cancelAvailabilityRequest.email.lendingCanceled">
-				<source>The availability request of % %s was withdrawn:</source>
+				<source>The availability request of %s %s was withdrawn:</source>
 			</trans-unit>
 			<trans-unit id="message.cancelAvailabilityRequest.email.object">
 				<source>Lending object</source>
@@ -503,18 +387,17 @@
 			<trans-unit id="message.cancelAvailabilityRequest.email.borrower">
 				<source>Borrower</source>
 			</trans-unit>
-
 			<trans-unit id="message.cancel.email.senderName">
 				<source>Lending service</source>
 			</trans-unit>
 			<trans-unit id="message.cancel.email.subject">
-				<source>A approved borrowing was withdrawn</source>
+				<source>An approved lending was withdrawn</source>
 			</trans-unit>
 			<trans-unit id="message.cancel.email.salutation">
 				<source>Hello %s %s.</source>
 			</trans-unit>
 			<trans-unit id="message.cancel.email.lendingCanceled">
-				<source>The approved borrowing of % %s was withdrawn:</source>
+				<source>The approved lending of %s %s was withdrawn:</source>
 			</trans-unit>
 			<trans-unit id="message.cancel.email.object">
 				<source>Lending object</source>
@@ -534,31 +417,72 @@
 			<trans-unit id="message.cancel.email.borrower">
 				<source>Borrower</source>
 			</trans-unit>
-
-			<trans-unit id="message.weekday.Monday">
-				<source>Monday</source>
+			<trans-unit id="lending.overview.calendar.label.weekDays">
+				<source>"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Tuesday">
-				<source>Tuesday</source>
+			<trans-unit id="lending.overview.calendar.label.weekDaysShort">
+				<source>"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Wednesday">
-				<source>Wednesday</source>
+			<trans-unit id="lending.overview.calendar.label.nextMount">
+				<source>Next month</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Thursday">
-				<source>Thursday</source>
+			<trans-unit id="lending.overview.calendar.label.previousMonth">
+				<source>Previous month</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Friday">
-				<source>Friday</source>
+			<trans-unit id="lending.overview.calendar.label.today">
+				<source>Today</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Saturday">
-				<source>Saturday</source>
+			<trans-unit id="lending.overview.calendar.label.appointmentsOfTheDay">
+				<source>Appointments of the day</source>
 			</trans-unit>
-			<trans-unit id="message.weekday.Sunday">
-				<source>Sunday</source>
+			<trans-unit id="lending.overview.calendar.label.monthNames">
+				<source>"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"</source>
 			</trans-unit>
-
-
-
+			<trans-unit id="lending.overview.availabilityRequest.form.error.quantity.notAvailable">
+				<source>Unfortunately, the lending object is no longer available during this period.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.availabilityRequest.form.info.quantity.availabilityRequests">
+				<source>Loan requests for %s units are already awaiting approval.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.info.quantity.availabilityRequests">
+				<source>Loan requests for %s units are already awaiting approval.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.error.quantity.notAvailable">
+				<source>Unfortunately, the lending object is no longer available during this period.</source>
+			</trans-unit>
+			<trans-unit id="message.approver.email.quantity">
+				<source>Quantity</source>
+			</trans-unit>
+			<trans-unit id="message.borrower.email.highPriority">
+				<source>With high priority</source>
+			</trans-unit>
+			<trans-unit id="message.borrower.email.quantity">
+				<source>Quantity</source>
+			</trans-unit>
+			<trans-unit id="message.informPreviousBorrower.email.quantity">
+				<source>Quantity</source>
+			</trans-unit>
+			<trans-unit id="message.cancel.email.quantity">
+				<source>Quantity</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.error.userNotApprover.reject">
+				<source>You have no rights to reject an availability request.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.error.highPriorityNotPossible">
+				<source>The borrower has no authorization to borrow high priority items.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.approval.form.error.until.isInThePast">
+				<source>Lending end time is in the past.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.myAvailabilityRequest.form.error.notYourLending">
+				<source>You can only cancel your own availability requests.</source>
+			</trans-unit>
+			<trans-unit id="lending.overview.myLending.form.error.notYourLending">
+				<source>You can only cancel your own lendings.</source>
+			</trans-unit>
+			<trans-unit id="message.informPreviousBorrower.email.borrower">
+				<source>Borrower</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

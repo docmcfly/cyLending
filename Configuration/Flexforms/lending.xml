@@ -3,14 +3,12 @@
 	<sheets>
 		<sDEF>
 			<ROOT>
-				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.title</sheetTitle>
 				<type>array</type>
 				<el>
 					<settings.purposes>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.settings.purposes
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.settings.purposes</label>
 						<config>
 							<type>text</type>
 							<cols>40</cols>
@@ -20,11 +18,9 @@
 					</settings.purposes>
 					<settings.usualLendingTermHours>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.settings.usualLendingTermHours
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.settings.usualLendingTermHours</label>
 						<config>
-							<type>input</type>
-							<eval>int</eval>
+							<type>number</type>
 							<range>
 								<lower>0</lower>
 								<upper>168</upper>
@@ -37,8 +33,7 @@
 
 						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_general.settings.usualLendingTermMinutes</label>
 						<config>
-							<type>input</type>
-							<eval>int</eval>
+							<type>number</type>
 							<range>
 								<lower>0</lower>
 								<upper>59</upper>
@@ -103,15 +98,13 @@
 		<sSTORAGE_LOCATIONS>
 			<ROOT>
 
-				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storageLocations.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storageLocations.title</sheetTitle>
 
 				<type>array</type>
 				<el>
-					<settings.frontendUserStroageUids>
+					<settings.frontendUserStorageUids>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.frontendUserStorageUids
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.frontendUserStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -127,11 +120,10 @@
 							<minitems>1</minitems>
 						</config>
 
-					</settings.frontendUserStroageUids>
+					</settings.frontendUserStorageUids>
 					<settings.lendingStorageUids>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.lendingStorageUids
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.lendingStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -151,8 +143,7 @@
 					</settings.lendingStorageUids>
 					<settings.otherLendingStorageUids>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.otherLendingStorageUids
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.otherLendingStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -171,8 +162,7 @@
 					</settings.otherLendingStorageUids>
 					<settings.lendingObjectStorageUids>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.lendingObjectStorageUids
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_storagelocations.settings.lendingObjectStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>
@@ -195,41 +185,32 @@
 		<sREASON_FOR_PREVENT>
 			<ROOT>
 
-				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.title
-				</sheetTitle>
+				<sheetTitle>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.title</sheetTitle>
 
 				<type>array</type>
 				<el>
 					<settings.reasonsForPreventionServiceTitle>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceTitle
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceTitle</label>
 						<config>
 							<type>input</type>
-							<eval>
-									trim
-							</eval>
+							<eval>trim</eval>
 						</config>
 
 					</settings.reasonsForPreventionServiceTitle>
 					<settings.reasonsForPreventionService>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionService
-						</label>
-						<description>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionService.description
-						</description>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionService</label>
+						<description>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionService.description</description>
 						<config>
 							<type>input</type>
-							<eval>
-									trim
-							</eval>
+							<eval>trim</eval>
 						</config>
 
 					</settings.reasonsForPreventionService>
 					<settings.reasonsForPreventionServiceStorageUids>
 
-						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceStorageUids
-						</label>
+						<label>LLL:EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf:flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceStorageUids</label>
 						<config>
 							<type>select</type>
 							<renderType>selectTree</renderType>

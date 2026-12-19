@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf" date="2020-01-09T21:28:55Z" product-name="cylending">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_be_lending.xlf" product-name="cy_lending">
+		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Lending</source>
@@ -12,11 +12,8 @@
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
 			</trans-unit>
-			<trans-unit id="flexforms_general.settings.approverGroup">
-				<source>Approver group</source>
-			</trans-unit>
 			<trans-unit id="flexforms_general.settings.purposes">
-				<source>Purposes</source>
+				<source>Purposes (suggestions)</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.usualLendingTermHours">
 				<source>Usual lending term (hours)</source>
@@ -34,7 +31,7 @@
 				<source>Appointment color</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.withAppointmentColor.description">
-				<source>Calendar day highlighted with this color when an appointment is scheduled on that day.</source>
+				<source>The calendar day is highlighted with this color if there is an appointment on this day.</source>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.displayAppointmentCounter">
 				<source>Display the appointment counter</source>
@@ -55,13 +52,13 @@
 				<source>Storage locations</source>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.frontendUserStorageUids">
-				<source>Storage of frontend user</source>
+				<source>Storage of the frontend users</source>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.lendingStorageUids">
 				<source>Storage of lendings</source>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.otherLendingStorageUids">
-				<source>Storage of other lendings</source>
+				<source>Storage of other lendings (read only)</source>
 			</trans-unit>
 			<trans-unit id="flexforms_storagelocations.settings.lendingObjectStorageUids">
 				<source>Storage of lending objects</source>
@@ -76,8 +73,7 @@
 				<source>Prevention reason finder</source>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionService.description">
-				<source>Complete class path where a the method:
-					public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array is provided:</source>
+				<source>Full class name that provides the method public static function reasonsForPreventionAction(array $storageUids, \DateTime $from, \DateTime $until, string $visibility = 'ALL'): array</source>
 			</trans-unit>
 			<trans-unit id="flexforms_reasonsForPrevention.settings.reasonsForPreventionServiceStorageUids">
 				<source>Storage location of the prevention reasons</source>

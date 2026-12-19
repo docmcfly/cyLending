@@ -7,7 +7,7 @@
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2026 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -15,7 +15,6 @@ use TYPO3\CMS\Core\Schema\Struct\SelectItem;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 defined('TYPO3') or die();
-
 
 $extension = 'cyLending';
 $extensionDir = 'cy_lending';
@@ -35,20 +34,15 @@ ExtensionManagementUtility::addPlugin(
         $iconIdentifier,
         $extension,
         "{$translationPath}plugin.description",
-    ),
-    'CType',
-    $extension
+    )
 );
+
+$GLOBALS['TCA']['tt_content']['types'][$signatur]['columnsOverrides']['pi_flexform']['config']['ds']
+    = "FILE:EXT:{$extensionDir}/Configuration/Flexforms/{$plugin}.xml";
 
 ExtensionManagementUtility::addToAllTCAtypes(
     'tt_content',
-    "--div--;{$translationPath}flexforms_general.title,pi_flexform, pages",
+    "--div--;{$translationPath}flexforms_general.title, pi_flexform, pages",
     $signatur,
     'after:palette:headers'
-);
-
-ExtensionManagementUtility::addPiFlexFormValue(
-    '*',
-    "FILE:EXT:{$extensionDir}/Configuration/Flexforms/{$plugin}.xml",
-    $signatur,
 );

@@ -26,7 +26,7 @@ use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -99,7 +99,7 @@ class LendingController extends AbstractController
         $this->view->assign('ceUid', $ceUid);
 
         // form object
-        $this->view->assign('untilOffset', "var untilOffset = '" . intval($this->settings['usualLendingTermHours']) . ':' . intval($this->settings['usualLendingTermMinutes']) . "';\n");
+        $this->view->assign('untilOffset', intval($this->settings['usualLendingTermHours']) . ':' . intval($this->settings['usualLendingTermMinutes']));
 
         // for java script calculation of the until timestamp
 

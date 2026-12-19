@@ -1,0 +1,16 @@
+categories:
+  cyLending: ~
+
+settings:
+  cyLending.view.templateRootPath:
+    default: ''
+    type: string
+    category: cyLending
+  cyLending.view.partialRootPath:
+    default: ''
+    type: string
+    category: cyLending
+  cyLending.view.layoutRootPath:
+    default: ''
+    type: string
+    category: cyLending

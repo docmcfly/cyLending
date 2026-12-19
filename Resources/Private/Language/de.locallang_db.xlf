@@ -1,118 +1,136 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_db.xlf" date="2020-01-09T21:28:55Z" product-name="cylending">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:cy_lending/Resources/Private/Language/locallang_db.xlf" product-name="cy_lending">
+		<header/>
 		<body>
-			<trans-unit id="tx_cylending_domain_model_product_lending.lending">
+			<trans-unit id="tx_cylending_domain_model_lending">
 				<source>Lending</source>
-				<target state="tanslated">Ausleihe</target>
+				<target state="translated">Ausleihe</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.object">
+			<trans-unit id="tx_cylending_domain_model_lending.object">
 				<source>Lending object</source>
-				<target state="tanslated">Ausleihobjekt</target>
+				<target state="translated">Ausleihobjekt</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.from">
+			<trans-unit id="tx_cylending_domain_model_lending.from">
 				<source>From</source>
-				<target state="tanslated">Von</target>
+				<target state="translated">Von</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.until">
+			<trans-unit id="tx_cylending_domain_model_lending.until">
 				<source>Until</source>
-				<target state="tanslated">Bis</target>
+				<target state="translated">Bis</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.borrower">
+			<trans-unit id="tx_cylending_domain_model_lending.borrower">
 				<source>Borrower</source>
-				<target state="tanslated">Ausleiher</target>
+				<target state="translated">Ausleihende Person</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.purpose">
+			<trans-unit id="tx_cylending_domain_model_lending.purpose">
 				<source>Purpose</source>
-				<target state="tanslated">Verwendungszweck</target>
+				<target state="translated">Verwendungszweck</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.highPriority">
+			<trans-unit id="tx_cylending_domain_model_lending.high_priority">
 				<source>High priority</source>
-				<target state="tanslated">Hohe Priorität</target>
+				<target state="translated">Hohe Priorität</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state">
+			<trans-unit id="tx_cylending_domain_model_lending.state">
 				<source>State</source>
-				<target state="tanslated">Status</target>
+				<target state="translated">Status</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.unknown">
+			<trans-unit id="tx_cylending_domain_model_lending.state.unknown">
 				<source>Unknown</source>
-				<target state="tanslated">Unbekannt</target>
+				<target state="translated">Unbekannt</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.availabilityRequest">
-				<source>Availabitility request</source>
-				<target state="tanslated">Verfügbarkeitsanfrage</target>
+			<trans-unit id="tx_cylending_domain_model_lending.state.availabilityRequest">
+				<source>Availability request</source>
+				<target state="translated">Ausleihanfrage</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.approved">
+			<trans-unit id="tx_cylending_domain_model_lending.state.approved">
 				<source>Approved</source>
-				<target state="tanslated">Genehmigt</target>
+				<target state="translated">Genehmigt</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.rejected">
+			<trans-unit id="tx_cylending_domain_model_lending.state.rejected">
 				<source>Rejected</source>
-				<target state="tanslated">Abgelehnt</target>
+				<target state="translated">Abgelehnt</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.state.canceled">
+			<trans-unit id="tx_cylending_domain_model_lending.state.canceled">
 				<source>Canceled</source>
-				<target state="tanslated">Storniert</target>
+				<target state="translated">Storniert</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.approver">
+			<trans-unit id="tx_cylending_domain_model_lending.approver">
 				<source>Approver</source>
-				<target state="tanslated">Genehmigende Person</target>
+				<target state="translated">Genehmigende Person</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lending.quantity">
-				<source>Total amount</source>
-				<target state="tanslated">Gesamtmenge</target>
+			<trans-unit id="tx_cylending_domain_model_lending.quantity">
+				<source>Quantity</source>
+				<target state="translated">Menge</target>
 			</trans-unit>
-
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.object">
-				<source>Lending object </source>
-				<target state="tanslated">Ausleihobjekt</target>
-			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.groupName">
-				<source>Group name</source>
-				<target state="tanslated">Gruppenname</target>
-			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.objectTitle">
+			<trans-unit id="tx_cylending_domain_model_lendingobject">
 				<source>Lending object</source>
-				<target state="tanslated">Ausleihobjekt</target>
+				<target state="translated">Ausleihobjekt</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.objectColor">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.group_name">
+				<source>Group name</source>
+				<target state="translated">Gruppenname</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.title">
+				<source>Lending object</source>
+				<target state="translated">Ausleihobjekt</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.color">
 				<source>Lending object color</source>
-				<target state="tanslated">Ausleihobjekt-Farbe</target>
+				<target state="translated">Ausleihobjekt-Farbe</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.approverGroup">
-				<source>The approver group</source>
-				<target state="tanslated">Gruppe der Genehmiger</target>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group">
+				<source>Approver group</source>
+				<target state="translated">Gruppe der Genehmigenden</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.approverGroup.none">
-				<source>None approver group (=&gt; automatic appovement)</source>
-				<target state="tanslated">Keine Genehmiger-Gruppe (=&gt; automatische Genehmigung)</target>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group.description">
+				<source>Members of this group approve the lending requests of this object. Without an approver group, requests are approved automatically.</source>
+				<target state="translated">Mitglieder dieser Gruppe genehmigen die Anfragen für dieses Objekt. Ohne Genehmiger-Gruppe werden Anfragen automatisch genehmigt.</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.observerGroup">
-				<source>The observer group</source>
-				<target state="tanslated">Gruppe der Beobachter</target>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.approver_group.none">
+				<source>No group (automatic approval)</source>
+				<target state="translated">Keine Gruppe (automatische Genehmigung)</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.observerGroup.none">
-				<source>None observer group</source>
-				<target state="tanslated">Keine Beobachter-Gruppe</target>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group">
+				<source>Observer group</source>
+				<target state="translated">Gruppe der Beobachtenden</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.highPriorityGroup">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group.description">
+				<source>Members of this group are informed by e-mail about new and canceled lendings of this object.</source>
+				<target state="translated">Mitglieder dieser Gruppe werden per E-Mail über neue und stornierte Ausleihen dieses Objekts informiert.</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.observer_group.none">
+				<source>No group</source>
+				<target state="translated">Keine Gruppe</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group">
 				<source>Can lend with high priority (group)</source>
-				<target state="tanslated">Kann mit hoher Priorität ausleihen (Gruppe)</target>
+				<target state="translated">Kann mit hoher Priorität ausleihen (Gruppe)</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.highPriorityGroup.none">
-				<source>None high priority group</source>
-				<target state="tanslated">Keine "Hohe Priorität"-Gruppe</target>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group.description">
+				<source>Members of this group can lend this object with high priority. A lending with high priority overrides existing lendings.</source>
+				<target state="translated">Mitglieder dieser Gruppe dürfen dieses Objekt mit hoher Priorität ausleihen. Eine Ausleihe mit hoher Priorität verdrängt bestehende Ausleihen.</target>
 			</trans-unit>
-			<trans-unit id="tx_cylending_domain_model_product_lendingobject.quantity">
+			<trans-unit id="tx_cylending_domain_model_lendingobject.high_priority_group.none">
+				<source>No group</source>
+				<target state="translated">Keine Gruppe</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.quantity">
 				<source>Total amount</source>
-				<target state="tanslated">Gesamtmenge</target>
+				<target state="translated">Gesamtmenge</target>
 			</trans-unit>
-
-
-
-
-
+			<trans-unit id="tx_cylending_domain_model_lendingobject.quantity.description">
+				<source>How many pieces of this object exist. Several pieces can be lent at the same time, up to this amount.</source>
+				<target state="translated">Wie viele Stück dieses Objekts es gibt. Bis zu dieser Menge können Ausleihen gleichzeitig laufen.</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.allow_overbooking">
+				<source>Allow overbooking</source>
+				<target state="translated">Überbuchen erlauben</target>
+			</trans-unit>
+			<trans-unit id="tx_cylending_domain_model_lendingobject.allow_overbooking.description">
+				<source>Overbooking is only possible for objects with a quantity of 1. If it is on, the borrower can lend the object although it is already lent in this period, after confirming a warning. If it is off, the object can only be lent when it is free.</source>
+				<target state="translated">Das Überbuchen ist nur bei Objekten mit der Menge 1 möglich. Ist es eingeschaltet, kann die ausleihende Person das Objekt nach Bestätigung einer Warnung auch dann ausleihen, wenn es in dem Zeitraum schon verliehen ist. Ist es ausgeschaltet, kann das Objekt nur ausgeliehen werden, wenn es frei ist.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

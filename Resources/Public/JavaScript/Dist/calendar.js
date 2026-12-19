@@ -155,11 +155,33 @@ class Calendar {
     constructor(selector, language, properties) {
         this.properties = this.merge(this.properties, properties);
         this.selector = selector
+        this.root = Calendar.resolve(selector)
         this.texts = this.merge(this.properties.texts['en'], this.properties.texts[language]);
         this.language = language
         this.currentDay = new Date(this.properties.currentDay)
-        $(selector).data('calendar', this)
-        $(selector).addClass('calendar')
+        this.root.calendar = this
+        this.root.classList.add('calendar')
+    }
+
+    static resolve(selector) {
+        return typeof selector === 'string' ? document.querySelector(selector) : selector
+    }
+
+    find(selector) {
+        return this.root.querySelector(selector)
+    }
+
+    findAll(selector) {
+        return Array.from(this.root.querySelectorAll(selector))
+    }
+
+    escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;')
     }
 
     importEvents(events) {
@@ -193,9 +215,8 @@ class Calendar {
     }
 
     removeTags(html) {
-        let div = document.createElement('div');
-        div.innerHTML = html;
-        return div.textContent || div.innerText || '';
+        // an inert document: no images are loaded and no event handlers run
+        return new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent || '';
     }
 
     merge(target, ...sources) {
@@ -222,8 +243,9 @@ class Calendar {
     }
 
     static calculateOtherMonth(selector, offset) {
-        let currentMonth = $(selector + ' .currentMonth').attr('data-month')
-        let currentYear = $(selector + ' .currentMonth').attr('data-year')
+        let currentMonthTag = Calendar.resolve(selector).querySelector('.currentMonth')
+        let currentMonth = currentMonthTag.getAttribute('data-month')
+        let currentYear = currentMonthTag.getAttribute('data-year')
 
         let result = new Date(currentYear, currentMonth, 1);
         return new Date(result.setMonth(result.getMonth() + offset))
@@ -279,20 +301,17 @@ class Calendar {
     }
 
     cleanVisibleEvents() {
-        let calendar = this
-        $(this.selector + ' div.calendar-date[data-date]')
-            .each(function (e) {
-                let rawDate = $(this).attr('data-date')
-                if (calendar.hasDateFormat(rawDate)) {
-                    let day = calendar.parseDate(rawDate)
-                    let iter = calendar.events.entries()
-                    for (const [idx, event] of iter) {
-                        if (calendar.contains(event, day)) {
-                            calendar.events.delete(idx)
-                        }
+        for (const element of this.findAll('div.calendar-date[data-date]')) {
+            let rawDate = element.getAttribute('data-date')
+            if (this.hasDateFormat(rawDate)) {
+                let day = this.parseDate(rawDate)
+                for (const [idx, event] of this.events.entries()) {
+                    if (this.contains(event, day)) {
+                        this.events.delete(idx)
                     }
                 }
-            })
+            }
+        }
     }
 
     cleanEvents(events) {
@@ -318,8 +337,6 @@ class Calendar {
 
     renderCalendar() {
 
-        let cal = $(this.selector);
-        cal.empty();
         let content = ''
         content += '<style>' + this.cssStyle() + '</style>' + "\n";
         content += '<div class="container mb-3">' + "\n";
@@ -328,13 +345,13 @@ class Calendar {
         content += '            <span class="currentMonth fs-1">month</span>' + "\n";
         content += '        </div>' + "\n"
         content += '        <div class="col-md-3 mb-3">' + "\n";
-        content += '            <button class="btn btn-primary toToday overflowHidden" style="width:100%">' + this.t().btnToday + '</button>' + "\n";
+        content += '            <button class="btn btn-primary toToday overflowHidden" style="width:100%">' + this.escapeHtml(this.t().btnToday) + '</button>' + "\n";
         content += '        </div>' + "\n"
         content += '        <div class="col-md-3 col-sm-6  mb-3">' + "\n";
-        content += '            <button class="btn btn-primary previousMonth overflowHidden" style="width:100%">' + this.t().btnPreviousMonth + '</button>' + "\n";
+        content += '            <button class="btn btn-primary previousMonth overflowHidden" style="width:100%">' + this.escapeHtml(this.t().btnPreviousMonth) + '</button>' + "\n";
         content += '        </div>' + "\n"
         content += '        <div class="col-md-3 col-sm-6 mb-3">' + "\n";
-        content += '            <button class="btn btn-primary nextMonth overflowHidden"  style="width:100%">' + this.t().btnNextButton + '</button> ' + "\n";
+        content += '            <button class="btn btn-primary nextMonth overflowHidden"  style="width:100%">' + this.escapeHtml(this.t().btnNextButton) + '</button> ' + "\n";
         content += '        </div>' + "\n"
         content += '    </div>' + "\n"
         content += '</div>' + "\n"
@@ -347,7 +364,7 @@ class Calendar {
         content += '        <div class="col-md-3 ">' + "\n";
         content += '          <div class="container  gx-0 ">' + "\n";
         content += '            <div class="row mb-1 ">' + "\n";
-        content += '                <div class="col "><h2 class="border-top border-bottom p-2">' + this.t().appointmentsOfTheDay + '</h2></div>'
+        content += '                <div class="col "><h2 class="border-top border-bottom p-2">' + this.escapeHtml(this.t().appointmentsOfTheDay) + '</h2></div>'
         content += '            </div>' + "\n"
         content += '            <div class="row mb-3 ">' + "\n";
         content += '                <div class="container details ">' + "\n";
@@ -356,33 +373,27 @@ class Calendar {
         content += '        </div>' + "\n"
         content += '    </div>' + "\n"
         content += '</div>' + "\n"
-        cal.append(content)
+        this.root.innerHTML = content
 
-        let btnNextMonth = $(this.selector + ' .btn.nextMonth')
-        btnNextMonth.on('click', { calendar: this }, function (event) {
-            let calendar = event.data.calendar
-            calendar.properties.updateMonthButtonHook(calendar, 1)
-            calendar.currentDay.setMonth(calendar.currentDay.getMonth() + 1)
-            calendar.renderMonth()
+        this.find('.btn.nextMonth').addEventListener('click', () => {
+            this.properties.updateMonthButtonHook(this, 1)
+            this.currentDay.setMonth(this.currentDay.getMonth() + 1)
+            this.renderMonth()
         })
 
-        let btnPreviousMonth = $(this.selector + ' .btn.previousMonth')
-        btnPreviousMonth.on('click', { calendar: this }, function (event) {
-
-            let calendar = event.data.calendar
-            calendar.properties.updateMonthButtonHook(calendar, -1)
-            calendar.currentDay.setMonth(calendar.currentDay.getMonth() - 1)
-            calendar.renderMonth()
+        this.find('.btn.previousMonth').addEventListener('click', () => {
+            this.properties.updateMonthButtonHook(this, -1)
+            this.currentDay.setMonth(this.currentDay.getMonth() - 1)
+            this.renderMonth()
         })
 
-        $(this.selector + ' .btn.toToday').on('click', { calendar: this }, function (event) {
-            let calendar = event.data.calendar
-            calendar.currentDay = new Date()
-            calendar.currentDay.setDate(1)
-            calendar.renderMonth()
-            let today = $(".today").get(0)
+        this.find('.btn.toToday').addEventListener('click', () => {
+            this.currentDay = new Date()
+            this.currentDay.setDate(1)
+            this.renderMonth()
+            let today = this.find('.today')
             today.scrollIntoView({ behavior: 'smooth' })
-            calendar.updateDetails($(today.parentElement).attr('data-date'))
+            this.updateDetails(today.parentElement.getAttribute('data-date'))
         })
 
         this.renderMonth()
@@ -396,14 +407,9 @@ class Calendar {
     }
 
     updateButton(button, active) {
-        button.prop("disabled", !active);
-        if (active) {
-            button.addClass('btn-primary')
-            button.removeClass('btn-light')
-        } else {
-            button.removeClass('btn-primary')
-            button.addClass('btn-light')
-        }
+        button.disabled = !active
+        button.classList.toggle('btn-primary', active)
+        button.classList.toggle('btn-light', !active)
     }
 
     renderMonth() {
@@ -417,13 +423,11 @@ class Calendar {
 
 
         let currentMonth = this.currentDay.getMonth();
-        let currentMonthTag = $(this.selector + ' .currentMonth')
-        currentMonthTag.text(this.t().monthNames[this.currentDay.getMonth()] + " " + this.currentDay.getFullYear());
-        currentMonthTag.attr('data-month', this.currentDay.getMonth())
-        currentMonthTag.attr('data-year', this.currentDay.getFullYear())
+        let currentMonthTag = this.find('.currentMonth')
+        currentMonthTag.textContent = this.t().monthNames[this.currentDay.getMonth()] + " " + this.currentDay.getFullYear()
+        currentMonthTag.setAttribute('data-month', this.currentDay.getMonth())
+        currentMonthTag.setAttribute('data-year', this.currentDay.getFullYear())
 
-        let cal = $(this.selector + ' .month');
-        cal.empty();
         let grid = '' // '<div class="container-fluid" style="border: 1px solid red">' + "\n"
         let hide = false;
         this.monthStartDate = new Date(day);
@@ -443,7 +447,7 @@ class Calendar {
                         grid += '" data-weekday="' + j + '" data-date="' + this.formatDate(day) + '">';
                         grid += '<div  class=" '
                         grid += 'dayBox px-2 weekday weekday-' + j + '" >'
-                        grid += this.t().daysOfWeek[j]
+                        grid += this.escapeHtml(this.t().daysOfWeek[j])
 
                         grid += '</div></div>' + "\n"
                     }
@@ -457,7 +461,7 @@ class Calendar {
                         grid += '" data-weekday="' + j + '" data-date="' + this.formatDate(day) + '">';
                         grid += '<div  class=" '
                         grid += ' dayBox px-2 weekday weekday-' + j + '" >'
-                        grid += this.t().daysOfWeekShort[j]
+                        grid += this.escapeHtml(this.t().daysOfWeekShort[j])
 
                         grid += '</div></div>' + "\n"
                     }
@@ -496,7 +500,7 @@ class Calendar {
         }
         this.monthEndDate = new Date(day);
         grid += '</div>' + "\n"
-        cal.append(grid)
+        this.find('.month').innerHTML = grid
 
         let currentMonthDate = new Date(this.currentDay)
         currentMonthDate.setDate(15)
@@ -505,24 +509,24 @@ class Calendar {
             let maxPastMonth = new Date(this.properties.monthSelectorsReference(this))
             maxPastMonth.setDate(20)
             maxPastMonth.setMonth(maxPastMonth.getMonth() - this.properties.maxPastMonth)
-            this.updateButton($(this.selector + ' .btn.previousMonth'), maxPastMonth < currentMonthDate)
+            this.updateButton(this.find('.btn.previousMonth'), maxPastMonth < currentMonthDate)
         } else {
-            this.updateButton($(this.selector + ' .btn.previousMonth'), true)
+            this.updateButton(this.find('.btn.previousMonth'), true)
         }
 
         if (this.properties.maxFutureMonth > -1) {
             let maxFutureMonth = new Date(this.properties.monthSelectorsReference(this))
             maxFutureMonth.setDate(10)
             maxFutureMonth.setMonth(maxFutureMonth.getMonth() + this.properties.maxFutureMonth)
-            this.updateButton($(this.selector + ' .btn.nextMonth'), currentMonthDate < maxFutureMonth)
+            this.updateButton(this.find('.btn.nextMonth'), currentMonthDate < maxFutureMonth)
         } else {
-            this.updateButton($(this.selector + ' .btn.nextMonth'), true)
+            this.updateButton(this.find('.btn.nextMonth'), true)
         }
 
 
-        $(this.selector + ' [data-date]').on('click', { calendar: this }, function (event) {
-            event.data.calendar.updateDetails($(this).attr('data-date'))
-        })
+        for (const element of this.findAll('.month [data-date]')) {
+            element.addEventListener('click', () => this.updateDetails(element.getAttribute('data-date')))
+        }
 
         this.renderEvents()
     }
@@ -576,8 +580,7 @@ class Calendar {
     }
 
     refreshDetails() {
-        let details = $(this.selector + ' .details')
-        this.updateDetails(details.attr('data-date'))
+        this.updateDetails(this.find('.details').getAttribute('data-date'))
     }
 
     hasText(s) {
@@ -588,38 +591,37 @@ class Calendar {
         if (this.hasDateFormat(d)) {
             let day = this.parseDate(d)
             let currentDay = this.formatDate(day);;
-            let details = $(this.selector + ' .details')
-            details.attr('data-date', d)
-            details.empty()
+            let details = this.find('.details')
+            details.setAttribute('data-date', d)
             let add = '<h3 class="p-2" >' + day.toLocaleDateString(this.language) + '</h3>' + "\n"
             let iter = this.events.entries()
             for (const [idx, event] of iter) {
                 if (this.contains(event, day)) {
                     let backgroundColor = event.backgroundColor
                     add += '<div class="mb-2 p-1 text-dark" '
-                    add += 'title="' + this.createTooltip(event) + '" '
+                    add += 'title="' + this.escapeHtml(this.createTooltip(event)) + '" '
                     add += 'style="'
                     if (event.striped === true) {
-                        add += 'background-image: ' + this.getStripedBackground(backgroundColor) + ';'
+                        add += 'background-image: ' + this.escapeHtml(this.getStripedBackground(backgroundColor)) + ';'
                     } else {
-                        add += 'background-color:' + backgroundColor + ';'
+                        add += 'background-color:' + this.escapeHtml(backgroundColor) + ';'
                     }
                     //  add += 'color:' + this.idealTextColor(backgroundColor, event.striped) + ';'
                     add += '">' + "\n"
                     add += '<div style="hyphens: auto;" class="fw-bold px-0" '
                     add += 'style="'
                     if (event.striped === true) {
-                        add += 'background-image: ' + this.getStripedBackground(backgroundColor) + ';'
+                        add += 'background-image: ' + this.escapeHtml(this.getStripedBackground(backgroundColor)) + ';'
                     } else {
-                        add += 'background-color:' + backgroundColor + ';'
+                        add += 'background-color:' + this.escapeHtml(backgroundColor) + ';'
                     }
                     add += '" ><div class="bg-white m-0 p-2'
                     add += '">'
                     if (event.canceled) {
-                        add += '<div class="canceled">' + event.title + '</div>'
-                        add += '<div>' + this.properties.canceledAppointmentSymbol + ' ' + this.t().canceledAdditionalNote + '</div>'
+                        add += '<div class="canceled">' + this.escapeHtml(event.title) + '</div>'
+                        add += '<div>' + this.escapeHtml(this.properties.canceledAppointmentSymbol + ' ' + this.t().canceledAdditionalNote) + '</div>'
                     } else {
-                        add += event.title
+                        add += this.escapeHtml(event.title)
                     }
                     add += '</div></div>'
 
@@ -649,7 +651,7 @@ class Calendar {
 
                     let description = ''
                     if (this.hasText(event.responsible)) {
-                        description += event.responsible
+                        description += this.escapeHtml(event.responsible)
                         if (!event.responsible.endsWith('</p>')) {
                             description += '<br>'
                         }
@@ -675,12 +677,12 @@ class Calendar {
                         add += '</div>' + "\n"
                     }
 
+                    add += '</div>' + "\n"
                 }
-                add += '</div>' + "\n"
             }
-            details.append(add)
+            details.innerHTML = add
         }
-        $(".details").get(0).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        this.find('.details').scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
 
 
@@ -697,13 +699,12 @@ class Calendar {
 
     renderEvent(event) {
 
-        $('[data-eventbox][data-idx=' + event.idx + ']').each(function (index) {
-            let eb = $(this)
-            eb.attr('data-empty', 'true')
-            eb.attr('data-idx', '')
-            eb.attr('title', '')
-            eb.html('<div class="content fs-6 overflowHidden p-0 px-1 mx-1" >&nbsp;</div>')
-        })
+        for (const eventBox of this.findAll('[data-eventbox][data-idx="' + event.idx + '"]')) {
+            eventBox.setAttribute('data-empty', 'true')
+            eventBox.setAttribute('data-idx', '')
+            eventBox.setAttribute('title', '')
+            eventBox.innerHTML = '<div class="content fs-6 overflowHidden p-0 px-1 mx-1" >&nbsp;</div>'
+        }
 
         let start = event.start
         let end = event.end
@@ -726,14 +727,6 @@ class Calendar {
         if (this.toDate(end).getTime() < this.toDate(this.monthStartDate).getTime() || this.toDate(start).getTime() > this.toDate(this.monthEndDate).getTime()) {
             return;
         }
-
-        if (end.getFullYear() < this.monthStartDate.getFullYear())
-
-            // end time is specified and it is 0:00
-            if (event.end.length > 10 && end.getHours() === 0 && end.getMinutes() === 0) {
-                end.setDate(end.getDate() - 1) // display the event only to the day before.
-            }
-
 
         let dc = 1;
         let startDate = this.toDate(start)
@@ -759,7 +752,8 @@ class Calendar {
             tmp = new Date(startDate)
             let found = true
             for (let i = 0; i < dc || !found; i++) {
-                if ($("[data-date='" + this.formatDate(tmp) + "'] [data-eventbox='" + j + "'").attr("data-empty") === "false") {
+                let box = this.find(".calendar-date[data-date='" + this.formatDate(tmp) + "'] [data-eventbox='" + j + "']")
+                if (box?.getAttribute('data-empty') === 'false') {
                     found = false
                     break;
                 }
@@ -771,51 +765,54 @@ class Calendar {
         }
         tmp = new Date(startDate)
         for (let i = 0; i < dc; i++) {
-            let dateBox = $("[data-date='" + this.formatDate(tmp) + "']")
-            let eventBox = dateBox.find("[data-eventbox='" + row + "']")
-            let dateAppointmentInfo = dateBox.find('span.dateAppointmentInfo')
-            let dateNumberBox = dateBox.find('div.dateNumberBox')
+            let dateBox = this.find(".calendar-date[data-date='" + this.formatDate(tmp) + "']")
+            // days outside of the displayed grid have no box
+            let eventBox = dateBox?.querySelector("[data-eventbox='" + row + "']")
+            if (!eventBox) {
+                tmp.setDate(tmp.getDate() + 1)
+                continue
+            }
+            let dateAppointmentInfo = dateBox.querySelector('span.dateAppointmentInfo')
+            let dateNumberBox = dateBox.querySelector('div.dateNumberBox')
 
-            dateAppointmentInfo.addClass("withAppointment")
+            dateAppointmentInfo.classList.add('withAppointment')
             if (i == 0) {
-                let titleBox = eventBox.find('div.content')
-                titleBox.addClass("bg-white")
+                let titleBox = eventBox.querySelector('div.content')
+                titleBox.classList.add('bg-white')
                 if (event.canceled) {
-                    let canceledText = this.properties.canceledAppointmentSymbol + '&nbsp;'
-                    canceledText += '<span class="canceled">'+event.title+'</span>'
-                    titleBox.html(canceledText)
+                    titleBox.innerHTML = this.escapeHtml(this.properties.canceledAppointmentSymbol) + '&nbsp;'
+                        + '<span class="canceled">' + this.escapeHtml(event.title) + '</span>'
                 } else {
-                    titleBox.text(event.title)
+                    titleBox.textContent = event.title
                 }
             }
-            eventBox.attr('data-empty', 'false')
-            eventBox.attr('data-idx', event.idx)
+            eventBox.setAttribute('data-empty', 'false')
+            eventBox.setAttribute('data-idx', event.idx)
             if (event.canceled) {
-                eventBox.attr('title', this.properties.canceledAppointmentSymbol + ' ' + this.t().canceledAdditionalNote+ ': ' +this.createTooltip(event))
+                eventBox.setAttribute('title', this.properties.canceledAppointmentSymbol + ' ' + this.t().canceledAdditionalNote + ': ' + this.createTooltip(event))
             } else {
-                eventBox.attr('title', this.createTooltip(event))
-
+                eventBox.setAttribute('title', this.createTooltip(event))
             }
 
             if (event.cssClass) {
-                eventBox.addClass(event.cssClass)
+                eventBox.classList.add(event.cssClass)
             } else if (event.striped === true) {
-                eventBox.css("background-image", this.getStripedBackground(event.backgroundColor))
+                eventBox.style.backgroundImage = this.getStripedBackground(event.backgroundColor)
             } else {
-                eventBox.css("background-color", event.backgroundColor)
+                eventBox.style.backgroundColor = event.backgroundColor
             }
             if (this.properties.displayAppointmentCounter) {
-                let count = dateBox.find("div[data-eventbox][data-empty='false']").length
+                let count = dateBox.querySelectorAll("div[data-eventbox][data-empty='false']").length
                 if (count == 0) {
-                    dateNumberBox.attr('title', '')
-                    dateAppointmentInfo.text('')
+                    dateNumberBox.setAttribute('title', '')
+                    dateAppointmentInfo.textContent = ''
                 } else {
-                    dateNumberBox.attr('title', this.properties.withAppointmentSymbol + ' [' + count + ']')
-                    dateAppointmentInfo.text(' [' + count + ']')
+                    dateNumberBox.setAttribute('title', this.properties.withAppointmentSymbol + ' [' + count + ']')
+                    dateAppointmentInfo.textContent = ' [' + count + ']'
                 }
             } else {
-                dateAppointmentInfo.text('')
-                dateNumberBox.attr('title', '')
+                dateAppointmentInfo.textContent = ''
+                dateNumberBox.setAttribute('title', '')
             }
             // eventBox.css("color", this.idealTextColor(event.backgroundColor, event.striped))
             tmp.setDate(tmp.getDate() + 1)
